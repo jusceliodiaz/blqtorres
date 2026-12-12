@@ -263,7 +263,7 @@ function setScr(id){
   $$('#rail [data-go]').forEach(b=>{const here=b.dataset.go===id||(b.dataset.go==='mp'&&id==='mp');if(here)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
   if(id==='mp')document.body.classList.remove('pinson'); /* mapa abre limpo: os pontos so aparecem pelo botao Master plan */
   document.body.classList.toggle('atmp',id==='mp');
-  if(id==='mp'){closePeek();renderDock();preloadSeq();if(window.REGIAO&&!LITE)setTimeout(()=>REGIAO.preload(),2500);} /* adianta o mapa da regiao (no celular/economia de dados so baixa ao entrar na Regiao) */
+  if(id==='mp'){closePeek();renderDock();preloadPeek();preloadSeq();if(window.REGIAO&&!LITE)setTimeout(()=>REGIAO.preload(),2500);} /* adianta o mapa da regiao (no celular/economia de dados so baixa ao entrar na Regiao) */
   if(id==='fim')renderFim();
   if(window.REGIAO){if(id==='reg')REGIAO.enter();else REGIAO.leave();} /* mapa da regiao: so roda com a tela aberta */
   if(REVEAL[id])Motion.reveal(REVEAL[id](),{delay:350}); /* textos da tela entram em coreografia */
@@ -320,9 +320,22 @@ let pk=-1;
 function peek(i){
   if(busy)return;preloadCh(i);pk=i;const c=CH[i];
   [...dock.querySelectorAll('[data-i]')].forEach((b,k)=>b.classList.toggle('on',k===i));$$('#pins .pin').forEach((p,k)=>p.classList.toggle('on',k===i));
-  $('#pkimg').src=src(c.img[0]);$('#pkeb').textContent=c.n+' · '+c.verb;$('#pkt').textContent=c.t;$('#pkp').textContent=c.p.split('. ')[0].replace(/\.?$/,'.');
+  pkImg(c.img[0]);$('#pkeb').textContent=c.n+' · '+c.verb;$('#pkt').textContent=c.t;$('#pkp').textContent=c.p.split('. ')[0].replace(/\.?$/,'.');
   placePeek(i);$('#peek').classList.add('on');
 }
+/* imagem da previa (12/12/2026): antes trocava o src direto para o render em alta (varios MB) e a previa
+   mostrava a imagem do ponto anterior ate a nova chegar. Agora: a miniatura (ja baixada com o mapa) entra na hora;
+   o render em alta e decodificado por fora e so entra quando esta pronto, se o ponto ainda for o mesmo. */
+let pkTok=0;
+function pkImg(im){
+  const el=$('#pkimg'),t=++pkTok,lo=tsrc(im),hi=src(im);
+  if(el.dataset.f===hi&&el.src)return;el.dataset.f=hi;
+  el.style.opacity='0';el.onload=()=>{if(t===pkTok)el.style.opacity='';};el.src=lo;
+  if(el.complete&&el.naturalWidth)el.style.opacity='';
+  const h=new Image();h.src=hi;(h.decode?h.decode():Promise.resolve()).then(()=>{if(t===pkTok){el.onload=null;el.src=hi;el.style.opacity='';}}).catch(()=>{});
+}
+/* miniaturas de todos os pontos, para a previa abrir sem espera */
+let pkPre=0;function preloadPeek(){if(pkPre)return;pkPre=1;CH.forEach(c=>{if(c.img&&c.img[0])new Image().src=tsrc(c.img[0]);});}
 /* posiciona a previa ao lado da etiqueta do ponto (em px do palco) */
 function placePeek(i){
   const pe=$('#peek');

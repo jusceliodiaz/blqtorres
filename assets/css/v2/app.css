@@ -167,7 +167,7 @@ body.flying #mp .head,body.flying .dock{opacity:0;pointer-events:none}
 .peek.on{opacity:1;transform:none;pointer-events:auto;animation:peekFloat 4.5s ease-in-out .4s infinite}
 /* flutuacao suave: usa a propriedade translate (separada do transform da entrada) */
 @keyframes peekFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
-.peek img{width:100%;height:var(--peek-img);object-fit:cover;border-radius:calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0 0}
+.peek img{width:100%;height:var(--peek-img);object-fit:cover;background:var(--surface-3,#1c2430);transition:opacity .18s ease;border-radius:calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0 0}
 .peek .x{position:absolute;top:var(--s-2);right:var(--s-2);width:calc(var(--ctl-sm) * .75);height:calc(var(--ctl-sm) * .75);z-index:1}
 .peek .x svg{width:calc(var(--icon) * .8);height:calc(var(--icon) * .8)}
 .peek .in{padding:var(--s-4)}
