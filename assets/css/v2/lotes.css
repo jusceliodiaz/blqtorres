@@ -1,0 +1,266 @@
+/* ---------- LOTES (atualizacao 2026-11-18, Loteamento v3) ----------
+   Tela "Selecao de lotes" (fonte: _origem/lotes-20261118/Lotes.html): painel 384px a esquerda, mapa 1536px a direita.
+   Gerado a partir do CSS original: tudo preso a #lotes, ids com prefixo lt-, ".pin" virou ".lpin". */
+#lotes{--navy:#142840;--panel:#0e1b2c;--deep:#0a1522;
+  --sand:#DAD6C5;--cream:#F2EEE3;--bronze:#A38B6A;--terra:#AF734E;--mist:#B3BFC4;
+  --line:rgba(218,214,197,.18);--line2:rgba(218,214,197,.42);--mute:rgba(242,238,227,.62);
+  --lease:cubic-bezier(.65,0,.35,1);;font-family:var(--f);color:var(--cream);background:var(--navy)}
+#lotes :where(#lt-map,#lt-panel,#lt-cmp,#lt-pop,#lt-tray,.zoom) button{all:unset;box-sizing:border-box;cursor:pointer;font-family:inherit}
+#lotes :where(#lt-map,#lt-panel,#lt-cmp,#lt-pop,#lt-tray,.zoom) button:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+#lotes #lt-map{position:absolute;left:384px;top:0;width:1536px;height:1080px;overflow:hidden;background:radial-gradient(ellipse 92% 88% at 60% 34%,#1a3656 0%,#142840 48%,#0b192b 100%);touch-action:none;cursor:grab}
+#lotes #lt-map.drag{cursor:grabbing}
+#lotes #lt-glow{position:absolute;left:0;top:0;width:1536px;height:1080px;pointer-events:none}
+#lotes #lt-world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#lotes #lt-world img{position:absolute;left:0;top:0;display:block;pointer-events:none}
+#lotes #lt-world img#lt-shadow{left:-500px;top:-500px;width:4381px;height:3265px}
+#lotes #lt-world canvas#lt-canalWater{position:absolute;left:0;top:0;width:3381px;height:2265px;pointer-events:none}
+#lotes #lt-world svg{position:absolute;left:0;top:0;overflow:visible}
+#lotes .lot{fill:rgba(242,238,227,.06);stroke:rgba(255,255,255,.62);stroke-width:1.1;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .28s var(--lease),stroke .28s var(--lease)}
+#lotes .lot:hover{fill:rgba(242,238,227,.24);stroke:rgba(255,244,218,.92)}
+#lotes .lot.diff{fill:url(#hatch)}
+#lotes .lot.qon{fill:rgba(242,238,227,.16);stroke:rgba(255,255,255,.95);stroke-width:1.6}
+#lotes .lot.qon:hover{fill:rgba(242,238,227,.30)}
+#lotes .lot.qdim{fill:rgba(242,238,227,.02);stroke:rgba(255,255,255,.30)}
+#lotes .lot.qdim:hover{fill:rgba(242,238,227,.14);stroke:rgba(255,244,218,.78)}
+#lotes .lot.sel{fill:rgba(242,238,227,.42);stroke:#fff;stroke-width:4;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 8px rgba(255,244,214,.92));animation:selpulse 1.6s var(--lease) 2}
+@keyframes selpulse{0%,100%{fill:rgba(242,238,227,.42)}50%{fill:rgba(242,238,227,.72)}}
+#lotes .spot{fill:rgba(8,16,28,.46);fill-rule:evenodd;pointer-events:none;transition:opacity .4s var(--lease)}
+#lotes .spot.hide{opacity:0}
+#lotes .ring{fill:none;stroke:var(--sand);stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none;opacity:.9}
+#lotes .lot.cmp{stroke:var(--sand);stroke-dasharray:7 5;stroke-width:2.5;vector-effect:non-scaling-stroke}
+#lotes .lot.off{opacity:.55}
+#lotes .lot.fon{fill:rgba(242,238,227,.16);stroke:rgba(255,255,255,.95);stroke-width:1.6}
+#lotes .lot.fon:hover{fill:rgba(242,238,227,.30)}
+#lotes .lot.off{fill:rgba(242,238,227,.02);stroke:rgba(255,255,255,.30);opacity:1}
+#lotes .lot.off:hover{fill:rgba(242,238,227,.14);stroke:rgba(255,244,218,.78)}
+#lotes .lot.sel.off,#lotes .lpin.sel.off{opacity:1}
+#lotes .lpin{pointer-events:none;transition:opacity .32s var(--lease)}
+#lotes .lpin rect{fill:var(--cream);stroke:rgba(10,21,34,.55);stroke-width:1;transition:fill .25s var(--lease),stroke .25s var(--lease)}
+#lotes .lpin text{fill:var(--navy);font-weight:500;text-anchor:middle;dominant-baseline:central;letter-spacing:.01em}
+#lotes .lpin.sel rect{fill:#fff;stroke:var(--navy);stroke-width:2}
+#lotes .lpin.sel{filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}
+#lotes .lpin.off{opacity:.14}
+#lotes .lpin.qhide{opacity:0}
+#lotes .qlab{cursor:pointer;transition:opacity .32s var(--lease)}
+#lotes .qlab circle{fill:var(--cream);stroke:rgba(10,21,34,.55);transition:fill .25s var(--lease)}
+#lotes .qlab text{fill:var(--navy);font-weight:500;text-anchor:middle;dominant-baseline:central}
+#lotes .qlab:hover circle{fill:#fff}
+#lotes .qlab.off{opacity:.35}
+#lotes .qlab.qhide{opacity:0;pointer-events:none}
+#lotes .cbadge circle{fill:var(--sand);stroke:var(--navy);stroke-width:1.5}
+#lotes .cbadge text{fill:var(--navy);font-weight:500;text-anchor:middle;dominant-baseline:central}
+#lotes .qpick{flex:none;position:relative;display:flex;align-items:center;margin-top:22px}
+#lotes .qwheel{position:relative;width:276px;height:60px;border-radius:999px;border:1px solid var(--bronze);background:rgba(14,27,44,.58);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(5,12,20,.28),inset 0 1px 0 rgba(242,238,227,.08),0 0 0 1px rgba(163,139,106,.12);overflow:hidden}
+#lotes .qwheel::before{content:"";position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:1px solid var(--bronze);box-shadow:0 0 14px rgba(163,139,106,.35);pointer-events:none;z-index:1;transition:background .35s var(--lease),border-color .35s var(--lease)}
+#lotes .qwheel.sel::before{background:var(--sand);border-color:var(--sand)}
+#lotes .qtrack{position:absolute;inset:0;display:flex;align-items:center;overflow-x:hidden;scrollbar-width:none;padding:0 114px;cursor:grab;touch-action:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28%,#000 72%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 28%,#000 72%,transparent 100%);z-index:2}
+#lotes .qtrack::-webkit-scrollbar{display:none}
+#lotes .qtrack.drag{cursor:grabbing}
+#lotes .qw{flex:none;width:48px;height:48px;display:grid;place-items:center;scroll-snap-align:center;font:400 17px/1 var(--f);color:var(--cream);will-change:transform,opacity;pointer-events:auto;transition:color .3s var(--lease),text-shadow .3s var(--lease)}
+#lotes .qw.c{font-weight:500;text-shadow:0 0 10px rgba(255,248,232,.85),0 0 22px rgba(218,214,197,.45)}
+#lotes .qw.c.on{color:var(--navy);text-shadow:none}
+#lotes .btn-o{height:52px;padding:0 24px;border-radius:999px;border:1px solid var(--line2);display:inline-flex;align-items:center;gap:12px;font:400 18px/1 var(--f);color:var(--cream);background:rgba(14,27,44,.58);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(5,12,20,.28),inset 0 1px 0 rgba(242,238,227,.08);transition:background .28s var(--lease),border-color .28s var(--lease),color .28s var(--lease),transform .28s var(--lease),box-shadow .28s var(--lease)}
+#lotes .btn-o:hover{border-color:var(--sand);background:rgba(20,40,64,.76);box-shadow:0 10px 28px rgba(5,12,20,.42),inset 0 1px 0 rgba(242,238,227,.14)}
+#lotes .btn-f{height:66px;padding:0 30px;border-radius:999px;background:var(--sand);color:var(--navy);display:inline-flex;align-items:center;gap:12px;font:400 20px/1 var(--f);box-shadow:0 10px 28px rgba(5,12,20,.36);transition:background .28s var(--lease),opacity .28s var(--lease),transform .28s var(--lease),box-shadow .28s var(--lease)}
+#lotes .btn-f:hover{background:var(--cream);box-shadow:0 14px 32px rgba(5,12,20,.48)}
+#lotes .zoom{position:absolute;right:56px;bottom:40px;display:flex;flex-direction:column;gap:8px;z-index:4}
+#lotes .zoom button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:rgba(14,27,44,.58);backdrop-filter:blur(10px);display:grid;place-items:center;color:var(--cream);font:300 24px/1 var(--f);box-shadow:0 6px 18px rgba(5,12,20,.3),inset 0 1px 0 rgba(242,238,227,.08);transition:border-color .25s var(--lease),background .25s var(--lease)}
+#lotes .zoom button:hover{border-color:var(--sand);background:rgba(20,40,64,.8)}
+#lotes .zoom button svg{width:18px;height:18px}
+#lotes .shade{position:absolute;left:384px;width:1536px;pointer-events:none;z-index:3}
+#lotes .shade.t{top:0;height:210px;background:linear-gradient(180deg,rgba(11,24,42,.88),rgba(11,24,42,0))}
+#lotes .hint{position:absolute;left:1152px;top:150px;transform:translate(-50%,0);padding:12px 22px;border-radius:999px;background:rgba(10,21,34,.76);backdrop-filter:blur(10px);border:1px solid rgba(218,214,197,.16);box-shadow:0 12px 30px rgba(5,12,20,.4);font:400 16px/1 var(--f);color:var(--cream);opacity:0;transition:opacity .5s var(--lease);pointer-events:none;z-index:4}
+#lotes .hint.on{opacity:1}
+#lotes #lt-panel{position:absolute;left:0;top:0;width:384px;height:1080px;background:linear-gradient(180deg,#0f1e31 0%,var(--panel) 45%,#0b1625 100%);border-right:1px solid rgba(218,214,197,.10);box-shadow:24px 0 64px rgba(5,12,20,.55);padding:104px 20px 40px 28px;display:flex;flex-direction:column;z-index:6}
+#lotes .step{font:500 13px/1 var(--f);letter-spacing:.24em;color:var(--cream);opacity:.85}
+#lotes .eyebrow{font:500 15px/1 var(--f);letter-spacing:.32em;text-transform:uppercase;color:var(--bronze);margin-top:30px}
+#lotes h1{font-weight:400;font-size:42px;line-height:1.02;letter-spacing:-.035em;margin-top:16px;color:var(--cream)}
+#lotes .lead{font:300 18px/1.5 var(--f);color:rgba(242,238,227,.86);margin-top:14px;max-width:450px}
+#lotes .filters{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+#lotes .flabel{font:500 11px/1 var(--f);letter-spacing:.26em;text-transform:uppercase;color:var(--mute);margin-top:20px}
+#lotes .flabel+.filters{margin-top:10px}
+#lotes .chip{height:46px;padding:0 19px;border-radius:999px;border:1px solid var(--line2);display:inline-flex;align-items:center;gap:8px;font:400 16.5px/1 var(--f);color:var(--cream);transition:background .25s var(--lease),color .25s var(--lease),border-color .25s var(--lease),box-shadow .25s var(--lease);background:transparent;font-family:var(--f)}
+#lotes .chip:hover{border-color:rgba(218,214,197,.72);background:rgba(218,214,197,.07)}
+#lotes .chip.on{background:var(--sand);color:var(--navy);border-color:var(--sand);box-shadow:0 6px 18px rgba(5,12,20,.28)}
+#lotes .chip i{width:8px;height:8px;border-radius:50%;background:var(--bronze);display:block;transition:background .25s var(--lease)}
+#lotes .chip.on i{background:var(--navy)}
+#lotes .poi{pointer-events:none;opacity:0;transition:opacity .4s var(--lease)}
+#lotes .poi.on{opacity:1}
+#lotes .poi .halo{fill:rgba(214,176,112,.18);stroke:rgba(232,201,140,.85);stroke-width:1.5;vector-effect:non-scaling-stroke;animation:poipulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes poipulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+#lotes .poi .dot{fill:var(--bronze);stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+#lotes .poi rect{fill:rgba(10,21,34,.88);stroke:rgba(232,201,140,.7);stroke-width:1;vector-effect:non-scaling-stroke}
+#lotes .poi text{fill:#F2EEE3;font-weight:400;dominant-baseline:central}
+#lotes .fcount{font:400 14px/1 var(--f);color:var(--mute);margin-top:14px;height:14px;letter-spacing:.02em}
+#lotes .info{position:relative;flex:1;margin-top:18px;min-height:0}
+#lotes .lt{display:flex;align-items:baseline;justify-content:space-between}
+#lotes .lt h2{font-weight:400;font-size:38px;letter-spacing:-.03em;line-height:1}
+#lotes .tag{font:500 12px/1 var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--bronze)}
+#lotes .rows{margin-top:12px}
+#lotes .rows div{display:flex;justify-content:space-between;font:400 17.5px/1 var(--f);padding:4px 0;color:rgba(242,238,227,.82)}
+#lotes .rows div b{font-weight:400;color:var(--cream);font-variant-numeric:tabular-nums}
+#lotes .sub{font:400 15px/1.5 var(--f);color:var(--mute);margin-top:14px}
+#lotes .addcmp{margin-top:12px;height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);display:inline-flex;align-items:center;gap:10px;font:400 16px/1 var(--f);color:var(--cream)}
+#lotes .addcmp svg{width:16px;height:16px}
+#lotes .addcmp.on{background:rgba(218,214,197,.14);border-color:var(--sand)}
+#lotes .local{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s var(--lease),opacity .35s var(--lease),margin .45s var(--lease);margin-bottom:0}
+#lotes .local>div{overflow:hidden;min-height:0}
+#lotes .local.on{grid-template-rows:1fr;opacity:1;margin-bottom:18px}
+#lotes .local img{display:block;width:100%;height:126px;object-fit:cover;border-radius:12px;box-shadow:0 18px 30px -20px rgba(0,0,0,.7)}
+#lotes .local .cap{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;gap:12px}
+#lotes .local .cap b{font:400 18px/1.2 var(--f);color:var(--cream)}
+#lotes .local .cap span{font:500 11px/1 var(--f);letter-spacing:.22em;text-transform:uppercase;color:var(--bronze);white-space:nowrap}
+#lotes .local p{font:400 13.5px/1.4 var(--f);color:var(--mute);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lotes .actions{display:flex;gap:14px;margin-top:20px}
+#lotes .actions .btn-o,#lotes .actions .btn-f{white-space:nowrap;flex:none}
+#lotes .clrbtn svg{width:13px;height:13px;flex:none}
+#lotes .actions .btn-o.on{background:rgba(163,139,106,.22);border-color:var(--bronze)}
+#lotes .actions .btn-o[disabled]{opacity:.35;pointer-events:none}
+#lotes #lt-cmp{position:absolute;left:384px;top:0;width:1536px;height:1080px;background:rgba(10,21,34,.86);backdrop-filter:blur(10px);z-index:10;display:flex;flex-direction:column;padding:120px 72px 41px;opacity:0;pointer-events:none;transition:opacity .4s var(--lease)}
+#lotes #lt-cmp.on{opacity:1;pointer-events:auto}
+#lotes #lt-cmp .head{display:flex;align-items:flex-end;justify-content:space-between}
+#lotes #lt-cmp .head .eyebrow{margin:0 0 16px}
+#lotes #lt-cmp h3{font-weight:400;font-size:46px;letter-spacing:-.03em;line-height:1}
+#lotes .ctable{margin-top:30px;display:grid;grid-template-columns:240px repeat(3,1fr);column-gap:24px;flex:1;align-content:start}
+#lotes .ctable .cell{border-bottom:1px solid var(--line);padding:15px 0;font:400 19px/1.2 var(--f);color:var(--cream);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:10px;min-height:56px}
+#lotes .ctable .k{color:var(--mute);font-size:16px;letter-spacing:.02em}
+#lotes .ctable .best::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--sand);display:inline-block}
+#lotes .ctable .hd{border-bottom:1px solid var(--line2);padding-bottom:18px;align-items:flex-end;justify-content:space-between}
+#lotes .ctable .hd b{font-weight:400;font-size:34px;letter-spacing:-.02em}
+#lotes .ctable .hd button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;flex:none}
+#lotes .ctable .hd button svg{width:14px;height:14px}
+#lotes .ctable .shape{height:214px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:12px 0}
+#lotes .ctable .shape svg{height:190px;width:100%;border-radius:10px;overflow:hidden;background:#142840;box-shadow:0 18px 30px -20px rgba(0,0,0,.6)}
+#lotes .ctable .shape polygon{fill:rgba(242,238,227,.18);stroke:#fff;stroke-width:2.5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px rgba(255,255,255,.8))}
+#lotes .ctable .shape polygon.nb{fill:none;stroke:rgba(255,255,255,.45);stroke-width:1;filter:none}
+#lotes .ctable .empty{color:rgba(242,238,227,.35);font-size:16px}
+#lotes .cnote{font:400 14px/1.5 var(--f);color:var(--mute);margin-top:18px}
+#lotes .cbar{display:flex;gap:14px;align-items:center;margin-top:18px}
+#lotes .foot-note{position:absolute;left:456px;bottom:10px;font:400 11px/1 var(--f);color:rgba(242,238,227,.38);letter-spacing:.04em;z-index:3;pointer-events:none}
+
+/* ---------- ajustes da integracao ---------- */
+/* painel estreito (v3): logo no topo do painel, titulos e chips compactos */
+#lotes .logo{left:28px;top:64px;z-index:7}
+body:not(.fluid) #lotes #lt-panel{padding-top:132px} /* respiro entre o logo e o sobretitulo */
+#lotes #lt-panel>.eyebrow{margin-top:0}
+#lotes #lt-panel h1{font-size:40px;margin-top:18px}
+#lotes #lt-panel .lead{max-width:none;font-size:16.5px;line-height:1.5;margin-top:14px}
+#lotes #lt-panel .filters{gap:8px}
+#lotes #lt-panel .chip{height:42px;padding:0 15px;font-size:15.5px}
+#lotes #lt-panel .flabel{margin-top:20px}
+#lotes #lt-panel .fcount{margin-top:12px}
+#lotes #lt-panel .info{margin-top:18px}
+#lotes #lt-panel .local img{height:104px}
+#lotes .btn-o b{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:13px;background:var(--sand);color:var(--navy);font:500 14px/1 var(--f);padding:0 6px}
+
+/* popup do lote (ancorado no lote selecionado) */
+#lotes #lt-pop{position:absolute;left:0;top:0;width:440px;padding:24px 30px 26px;border-radius:18px;background:rgba(10,21,34,.68);backdrop-filter:blur(8px);border:1px solid var(--line2);box-shadow:0 24px 60px rgba(3,9,16,.6),inset 0 1px 0 rgba(242,238,227,.08);z-index:7;opacity:0;pointer-events:none;transition:opacity .25s var(--lease)}
+#lotes #lt-pop.on{opacity:1;pointer-events:auto}
+#lotes #lt-pop.on.away{opacity:0;pointer-events:none}
+#lotes #lt-pop .rows{margin-top:14px}
+#lotes #lt-pop .pclose{position:absolute;right:14px;top:12px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;color:var(--cream);background:rgba(10,21,34,.5);transition:border-color .25s var(--lease)}
+#lotes #lt-pop .pclose:hover{border-color:var(--sand)}
+#lotes #lt-pop .pclose svg{width:12px;height:12px}
+#lotes #lt-pop .lt{padding-right:44px}
+#lotes #lt-pop .addcmp{margin-top:14px}
+
+/* bandeja de comparacao (rodape do mapa) */
+#lotes .tray{position:absolute;left:384px;width:1536px;bottom:40px;display:flex;justify-content:center;align-items:flex-end;gap:12px;z-index:5;pointer-events:none;opacity:0;transform:translateY(14px);transition:opacity .3s var(--lease),transform .3s var(--lease)}
+#lotes .tray.on{opacity:1;transform:none}
+#lotes .tray.on>*{pointer-events:auto}
+#lotes .tthumbs{display:flex;gap:12px}
+#lotes .thumb{position:relative;width:174px;height:116px;border-radius:8px;border:1px solid rgba(255,255,255,.55);overflow:hidden;background:#142840;box-shadow:0 12px 28px rgba(3,9,16,.5);cursor:pointer;transition:border-color .25s var(--lease)}
+#lotes .thumb:hover,#lotes .thumb.sel{border-color:var(--sand);border-width:2px}
+#lotes .thumb svg{display:block;width:100%;height:100%}
+#lotes .thumb polygon{fill:rgba(242,238,227,.22);stroke:#fff;stroke-width:2.5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px rgba(255,255,255,.8))}
+#lotes .thumb polygon.nb{fill:none;stroke:rgba(255,255,255,.45);stroke-width:1;filter:none}
+#lotes .thumb .tid{position:absolute;left:8px;bottom:7px;font:500 14px/1 var(--f);color:var(--cream);text-shadow:0 1px 6px rgba(0,0,0,.8)}
+#lotes .thumb .trm{position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:50%;background:rgba(10,21,34,.78);border:1px solid var(--line2);display:grid;place-items:center;color:var(--cream)}
+#lotes .thumb .trm svg{width:10px;height:10px}
+#lotes .tray .btn-o{height:52px;align-self:flex-end;white-space:nowrap}
+#lotes .tray .clrbtn{width:52px;padding:0;justify-content:center}
+#lotes .tray .clrbtn svg{width:14px;height:14px}
+/* acoes do painel empilhadas na largura toda: Voltar ao mapa e, por ultimo, o Proximo / Concluir visita */
+#lotes #lt-panel .actions{flex-direction:column;gap:10px;margin-top:14px}
+#lotes #lt-panel .actions .btn-o,#lotes #lt-panel .actions .btn-f{width:100%;justify-content:center;white-space:nowrap}
+#lotes #lt-panel .actions .btn-o{height:52px;padding:0 20px;font-size:17px;background:transparent;backdrop-filter:none}
+body:not(.fluid) #lotes #lt-panel .actions #lnext{padding:0 20px}
+#lotes #lnext small{font:500 12px/1 var(--f);letter-spacing:.24em;text-transform:uppercase;opacity:.65;margin-right:4px}
+#lotes #lnext svg{width:22px;height:22px}
+/* janela "Voce esta em": sobre o canto do mapa, nao sobre o painel */
+/* dica de gesto: embaixo do mapa, fora do popup */
+
+/* ---------- celular: mapa em cima, painel como folha embaixo ---------- */
+body.fluid #lotes #lt-map{left:0;width:100%;height:50%}
+body.fluid #lotes #lt-glow,body.fluid #lotes .foot-note{display:none}
+body.fluid #lotes .shade.t{left:0;width:100%;height:120px}
+body.fluid #lotes .hint{left:50%;top:auto;bottom:calc(50% + 20px);font-size:13px;white-space:nowrap}
+body.fluid #lotes .zoom{right:var(--gutter);margin:0;bottom:calc(50% + 64px);flex-direction:row}
+body.fluid #lotes .zoom{display:none} /* no celular a pinca ja aproxima */
+body.fluid #lotes .qlab,body.fluid #lotes .lpin{transform-box:fill-box;transform-origin:center;transform:scale(.62)} /* marcadores menores na tela pequena */
+body.fluid #lotes #lt-panel{left:0;top:50%;width:100%;height:50%;padding:20px var(--gutter) var(--edge-bottom);overflow-y:auto;border-right:0;border-radius:20px 20px 0 0;display:block}
+body.fluid #lotes h1{font-size:28px}
+body.fluid #lotes .lead{font-size:15px}
+body.fluid #lotes .chip{height:38px;font-size:14px;padding:0 14px}
+body.fluid #lotes .info{flex:none;min-height:240px}
+body.fluid #lotes .actions .btn-f{height:56px;font-size:17px}
+body.fluid #lotes #cmp,body.fluid #lotes #lt-cmp{left:0;width:100%;padding:90px var(--gutter) 24px;overflow:auto}
+body.fluid #lotes .ctable{grid-template-columns:110px repeat(3,minmax(90px,1fr));column-gap:10px}
+body.fluid #lotes .ctable .cell{font-size:14px}
+body.fluid #lotes .ctable .hd b{font-size:20px}
+body.fluid #lotes .ctable .shape{height:110px}
+body.fluid #lotes .ctable .shape svg{height:96px}
+
+/* palco mais largo ou mais alto que 1920x1080 (telas fora de 16:9): o mapa ocupa todo o espaco que sobra e o painel fica colado a direita */
+body:not(.fluid) #lotes #lt-map,body:not(.fluid) #lotes #lt-cmp{width:calc(100% - 384px);height:100%}
+body:not(.fluid) #lotes #lt-glow{width:100%;height:100%}
+body:not(.fluid) #lotes .shade,body:not(.fluid) #lotes .tray{width:calc(100% - 384px)}
+body:not(.fluid) #lotes .hint{left:calc(384px + (100% - 384px) / 2)}
+body:not(.fluid) #lotes #lt-panel{height:100%}
+body.fluid #lotes .logo{left:var(--gutter);top:calc(var(--edge-top) + 10px)}
+body.fluid #lotes #lt-panel h1{font-size:28px}
+body.fluid #lotes #lt-panel .chip{height:38px;font-size:14px;padding:0 14px}
+body.fluid #lotes #lt-panel .info{min-height:0}
+body.fluid #lotes #lt-pop{width:min(440px,calc(100% - 32px));padding:18px 20px 20px}
+body.fluid #lotes #lt-pop .lt h2{font-size:28px}
+body.fluid #lotes #lt-pop .rows div{font-size:15px}
+body.fluid #lotes .tray{left:0;width:100%;bottom:calc(50% + 12px);gap:8px;padding:0 var(--gutter)}
+body.fluid #lotes .tthumbs{gap:6px}
+body.fluid #lotes .thumb{width:72px;height:52px}
+body.fluid #lotes .tray .btn-o{height:44px;font-size:14px;padding:0 14px}
+body.fluid #lotes .tray .clrbtn{width:44px;padding:0}
+/* lotes que atendem ao filtro ("O lote" / "Perto de"): preenchimento 30% menos transparente (.16 -> .41; hover .30 -> .51) */
+#lotes .lot.fon{fill:rgba(242,238,227,.41)}
+#lotes .lot.fon:hover{fill:rgba(242,238,227,.51)}
+/* linha do tempo da visita no pe da tela (como nos pontos); bandeja de comparacao e zoom sobem para cima dela */
+#lotes .lotestl{position:absolute;left:28px;right:56px;bottom:40px;z-index:8}
+#lotes .lotestl .tline .nd{box-sizing:border-box;cursor:pointer}
+#lotes .lotestl .btn{justify-content:center}
+#lotes .tray{bottom:150px}
+#lotes .zoom{bottom:150px}
+body:not(.fluid) #lotes #lt-panel{padding-bottom:150px}
+body:not(.fluid) #lotes::after{content:"";position:absolute;left:384px;right:0;bottom:0;height:200px;background:linear-gradient(0deg,rgba(11,24,42,.9),rgba(11,24,42,0));pointer-events:none;z-index:4}
+body.fluid #lotes .lotestl{left:0;right:0;bottom:0;padding:10px var(--gutter) calc(var(--edge-bottom) + 6px);background:rgba(14,27,44,.98);gap:12px;flex-wrap:wrap}
+body.fluid #lotes .lotestl .tline{order:-1;flex:none;width:calc(100% - 16px);margin:4px 8px 8px}
+body.fluid #lotes .lotestl .tlc{display:none}
+body.fluid #lotes .lotestl .btn{flex:1;height:48px;font-size:15px;padding:0 14px}
+body.fluid #lotes #lt-panel{padding-bottom:140px}
+body.fluid #lotes .tray{bottom:calc(50% + 12px)}
+/* painel lateral no mesmo estilo da Regiao: navy com as linhas do Quem assina e um corte em degrade sobre o mapa (sem borda nem sombra) */
+body:not(.fluid) #lotes #lt-panel{background:linear-gradient(90deg,rgba(20,40,64,.97) 0%,rgba(20,40,64,.93) 100%);border-right:0;box-shadow:none}
+body:not(.fluid) #lotes #lt-panel::after{content:"";position:absolute;top:0;bottom:0;left:100%;width:90px;background:linear-gradient(90deg,rgba(20,40,64,.93) 0%,rgba(20,40,64,0) 100%);pointer-events:none}
+#lotes .rtopo{position:absolute;top:0;bottom:0;left:0;right:-90px;overflow:hidden;pointer-events:none;z-index:-1;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 80%,transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 80%,transparent 100%)}
+#lotes .rtopo canvas.topo{inset:auto;left:0;top:0;width:1920px;height:1080px}
+body.fluid #lotes .rtopo{display:none}
+/* sem o degrade escuro no topo do mapa */
+#lotes .shade.t{display:none}
+/* mapa travado no enquadramento inicial: sem a mao de arrastar ate aproximar */
+#lotes #lt-map.locked{cursor:default}
+/* filtro "Perto de": sem foto e sem descritivo do local; o mapa ja destaca o lugar e os lotes perto dele */
+#lotes .local{display:none!important}
+
+/* escala dos botoes (ver --bz/--bf no fim de app.css) */
+body:not(.fluid) #lotes .btn-o,body:not(.fluid) #lotes .tray .btn-o{height:calc(52px * var(--bz));padding:0 calc(24px * var(--bz));font-size:calc(18px * var(--bf))}
+body:not(.fluid) #lotes #lt-panel .actions .btn-o{height:calc(52px * var(--bz));padding:0 calc(20px * var(--bz));font-size:calc(17px * var(--bf))}
+body:not(.fluid) #lotes .btn-f{height:calc(66px * var(--bz));padding:0 calc(30px * var(--bz));font-size:calc(20px * var(--bf))}
+body:not(.fluid) #lotes .tray .clrbtn{width:calc(52px * var(--bz))}

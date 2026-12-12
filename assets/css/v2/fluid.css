@@ -1,0 +1,94 @@
+/* =====================================================================
+   RIBEIRAS · MODO FLUIDO (V2) — celular e tablet
+   Ativado pelo JS (body.fluid) quando o palco 1920x1080 ficaria < 60%.
+   O palco passa a ter o tamanho real da tela e as telas se reorganizam.
+   ===================================================================== */
+
+body.fluid #stage{position:fixed;left:0;top:0;width:100%;height:100%;height:100dvh;transform:none}
+body.fluid .logo{height:24px;top:calc(var(--edge-top) + 10px)}
+body.fluid .btn svg{width:18px;height:18px}
+
+/* ---------- 1 ESPERA ---------- */
+body.fluid #attract .logo{height:30px}
+body.fluid #attract .bg{object-position:38% 50%}
+body.fluid #attract .veil{background:linear-gradient(180deg,var(--scrim-2) 0%,transparent 22%,transparent 34%,var(--scrim-3) 72%)}
+body.fluid #attract .copy{flex-direction:column;align-items:stretch;gap:var(--s-6);bottom:var(--edge-bottom)}
+body.fluid #attract .display{max-width:none}
+body.fluid #attract .tag{margin-top:var(--s-4);line-height:var(--lh-body)}
+body.fluid #attract .ctas{min-width:0;gap:var(--s-3)}
+
+/* ---------- 2 MASTERPLAN ---------- */
+body.fluid #mp .head{top:calc(var(--edge-top) + 56px);bottom:auto;right:var(--gutter)}
+body.fluid #mp .head .h2{display:none}
+body.fluid .dock{left:var(--gutter);right:var(--gutter);bottom:var(--edge-bottom);transform:none;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+body.fluid .dock::-webkit-scrollbar{display:none}
+body.fluid .dock button{flex:none;scroll-snap-align:start}
+body.fluid .peek{left:var(--gutter)!important;right:var(--gutter);top:auto!important;bottom:calc(var(--edge-bottom) + var(--ctl-sm) + 28px);width:auto;max-width:480px;margin:0 auto}
+body.fluid .peek img{height:140px}
+body.fluid .peek{transform:translateY(12px)}
+body.fluid .peek.on{transform:none}
+body.fluid .peek .t{font-size:var(--fs-h3)}
+body.fluid .peek .row .btn{flex:1}
+
+/* ---------- 3 CAPITULO ---------- */
+body.fluid #ch .shade{background:linear-gradient(180deg,var(--scrim-3) 0%,var(--scrim-2) 38%,transparent 58%,var(--scrim-3) 100%)}
+body.fluid #ch .topr,body.fluid .capt,body.fluid #fullb{display:none}
+body.fluid #ch .txt{top:calc(var(--edge-top) + 64px);bottom:auto;left:var(--gutter);right:var(--gutter);width:auto}
+body.fluid #ch .txt .lead{margin-top:var(--s-4);max-width:none}
+body.fluid #ch .ficha{margin-top:var(--s-4)}
+body.fluid #ch .ficha .label{display:none}
+body.fluid #ch .ficha li{min-height:0;font-size:var(--fs-caption);padding:var(--s-2) 0}
+body.fluid #ch .media{align-items:stretch;gap:var(--s-3)}
+body.fluid #ch.noplan #chseg{display:none}
+body.fluid #ch .acts{align-items:stretch}
+body.fluid #ch .strip{flex-direction:column;align-items:stretch;gap:var(--s-4)}
+body.fluid .thumbs{scroll-padding-inline:var(--gutter);overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter);scroll-snap-type:x proximity}
+body.fluid .thumbs::-webkit-scrollbar{display:none}
+body.fluid .thumbs button{width:128px;flex:none;scroll-snap-align:start}
+body.fluid .thumbs button img{height:76px}
+body.fluid .thumbs button span{margin-top:var(--s-2)}
+body.fluid .nextb .btn.p{flex:1}
+
+/* minimapa: o menu padrao ja tem "Mapa" */
+body.fluid .mini{display:none}
+
+/* planta: painel navy em cima, planta embaixo */
+body.fluid #ch.planon .shade{background:linear-gradient(180deg,var(--surface) 0%,var(--surface) 40%,transparent 40.1%)}
+body.fluid #ch.planon .txt .lead,body.fluid #ch.planon .ficha{display:none}
+body.fluid #ch .plan img{left:var(--gutter);right:var(--gutter);top:42%;bottom:calc(var(--edge-bottom) + var(--ctl-lg) + 24px);width:calc(100% - var(--gutter) * 2);height:auto}
+body.fluid #ch .plan .pl{display:none}
+
+/* galeria */
+body.fluid .gbar b{font-size:var(--fs-h4)}
+body.fluid .gdots{bottom:auto;top:calc(-1 * var(--s-5))}
+
+/* ---------- 4 LOTES: regras de celular em lotes.css ---------- */
+
+/* ---------- 5 REGIAO: regras de celular em regiao.css ---------- */
+
+/* ---------- 6 SOBRE e 7 FIM: viram paginas com rolagem ---------- */
+body.fluid #sobre,body.fluid #fim{overflow-y:auto;overscroll-behavior:contain}
+body.fluid #sobre .wrap,body.fluid #fim .wrap{position:static;grid-template-columns:1fr;row-gap:var(--s-7);padding:calc(var(--edge-top) + 72px) var(--gutter) var(--s-6)}
+body.fluid #sobre .wrap{align-items:start}
+body.fluid .conf{margin-top:var(--s-5)}
+body.fluid .manif{padding-left:var(--s-5);font-size:var(--fs-body)}
+body.fluid .manif p{margin-bottom:var(--s-5)}
+body.fluid .manif p:first-child{font-size:var(--fs-h4)}
+body.fluid .qr{padding:var(--s-5)}
+body.fluid .qr canvas{width:180px;height:180px}
+body.fluid .qr b{margin-top:var(--s-4)}
+body.fluid #fim .wrap{bottom:auto}
+body.fluid #fim .fimmain{height:auto}
+body.fluid .resumo{margin-top:var(--s-6)}
+body.fluid .resumo ol{grid-template-columns:1fr}
+body.fluid #fim .acts{margin-top:var(--s-6);flex-direction:column}
+
+/* ---------- inatividade ---------- */
+body.fluid #idle .ring{width:104px;height:104px}
+body.fluid #idle .row{flex-direction:column;align-self:stretch}
+
+/* ---------- menu padrao no fluido: uma linha so ---------- */
+body.fluid .rail,body.fluid .rail-main{flex-direction:row;align-items:center}
+body.fluid .rail .ico::after{display:none}
+body.fluid .toast{top:calc(var(--edge-top) + var(--ctl-md) + var(--s-3));bottom:auto}
+body.fluid .introbar{left:var(--gutter)}

@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#142840">
+  <title>Ribeiras - Insight</title>
+  <!-- previa do link ao compartilhar: so o nome, sem descricao nem imagem -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ribeiras - Insight">
+  <link rel="icon" href="assets/img/app/favicon.svg" type="image/svg+xml">
+  <!-- app na tela de inicio do iPad, com uso offline (sw.js + assets/js/offline.js) -->
+  <link rel="manifest" href="assets/img/app/manifest.webmanifest?v=2">
+  <link rel="apple-touch-icon" href="assets/img/app/icon-180.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ribeiras">
+  <link rel="preload" href="assets/img/renders/TOR_04_Clube_Social_EF.webp?v=20261208" as="image" type="image/webp" media="(min-width: 1000px)">
+  <link rel="stylesheet" href="assets/css/v2/tokens.css?v=4">
+  <link rel="stylesheet" href="assets/css/v2/app.css?v=110">
+  <link rel="stylesheet" href="assets/css/v2/fluid.css?v=3">
+  <link rel="stylesheet" href="assets/css/v2/regiao.css?v=45">
+  <link rel="stylesheet" href="assets/css/v2/lotes.css?v=49">
+  <link rel="stylesheet" href="assets/css/v2/padrao.css?v=11">
+  <script src="assets/js/seq.js?v=31" defer></script>
+  <script src="assets/js/motion.js?v=31" defer></script>
+  <script src="assets/js/regiao.js?v=45" defer></script>
+  <script src="assets/js/lotes-data.js?v=38" defer></script>
+  <script src="assets/js/lotes.js?v=48" defer></script>
+  <script src="assets/js/app-v2.js?v=175" defer></script>
+  <script src="assets/js/offline.js?v=4" defer></script>
+  <script src="assets/js/fullscreen.js?v=1" defer></script>
+</head>
+<body data-scr="attract">
+
+<div id="stage">
+
+  <!-- 0 MUNDO (perspectiva + camera) -->
+  <div id="world"><div id="cam"><video poster="assets/img/renders/m/voo-lazer-b.webp?v=20261208" data-hd="assets/video/voo-lazer-b_loop_4k.mp4?v=1" muted loop autoplay playsinline preload="auto" aria-label="Vista aérea em perspectiva do Ribeiras ao entardecer, com o rio e a cidade ao fundo"><source src="assets/video/voo-lazer-b_loop.mp4?v=3" type="video/mp4"></video><div class="pins" id="pins"></div></div><div class="vig"></div></div>
+  <canvas id="seq" width="1920" height="1080" aria-hidden="true"></canvas>
+  <video id="intro" muted playsinline preload="auto" aria-label="Filme de abertura"><source src="assets/video/intro_new_1.mp4?v=1" type="video/mp4"></video>
+  <div class="nextb introbar" id="introbar"><button type="button" class="btn p lg" id="introgo"><span>Pular abertura</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+  <div id="card"><div class="eb" id="cardeb"></div><div class="display" id="cardt"></div></div>
+
+  <!-- 1 ESPERA -->
+  <section class="scr on" id="attract" data-name="Espera">
+    <video class="bg" poster="assets/img/renders/m/TOR_04_Clube_Social_EF.webp?v=20261208" data-hd="assets/video/TOR_04_Clube_Social_loop_4k.mp4?v=1" data-hdposter="assets/video/TOR_04_Clube_Social_loop_4k_poster.webp?v=1" muted loop autoplay playsinline preload="auto" aria-label="Social Club do Ribeiras ao entardecer, com a piscina em primeiro plano"><source src="assets/video/TOR_04_Clube_Social_loop.mp4?v=1" type="video/mp4"></video>
+    <div class="veil"></div>
+    <img class="logo" src="assets/img/brand/logo-sand.png" alt="Ribeiras Torres RS">
+    <div class="copy">
+      <div>
+        <div class="eb">Às margens do Mampituba, a vida ganha um novo movimento</div>
+        <h1 class="display">Percorra o Ribeiras.</h1>
+        <p class="small tag">Os clubes, os canais, a região e o lugar para a sua casa. No seu ritmo, com um toque.</p>
+      </div>
+      <div class="ctas">
+        <button type="button" class="btn p lg" data-go="intro">Iniciar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 MASTERPLAN -->
+  <section class="scr" id="mp" data-name="Masterplan">
+    <img class="logo" src="assets/img/brand/logo-sand.png" alt="Ribeiras Torres RS">
+    <div class="dock" id="dock"></div>
+    <!-- Regiao e Quem assina: so com o Master plan ligado, centralizados no pe da tela -->
+    <div class="dock dock2" id="dock2"></div>
+    <div class="peek" id="peek">
+      <button type="button" class="ico x" id="pkx" aria-label="Fechar prévia"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <img id="pkimg" alt="">
+      <div class="in">
+        <div class="eb c" id="pkeb"></div>
+        <div class="t" id="pkt"></div>
+        <p id="pkp"></p>
+        <div class="row"><button type="button" class="btn p" id="pkgo">Ir até lá<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 CAPITULO -->
+  <section class="scr" id="ch" data-name="Capítulo">
+    <div class="hero" id="hero"></div>
+    <div class="plan"><img id="planimg" alt=""><span class="pl label" id="pll"></span></div>
+    <div class="shade"></div>
+    <img class="logo" src="assets/img/brand/logo-sand.png" alt="Ribeiras Torres RS">
+    <div class="topr">
+      <span class="stepl label" id="stepl"></span><div class="steps" id="steps"></div>
+    </div>
+    <div class="mini" id="minipop" role="group" aria-label="Você está aqui">
+      <div class="mm" aria-hidden="true"><picture><source media="(max-width: 999px)" srcset="assets/img/renders/m/voo-lazer-b.webp?v=20261208" type="image/webp"><img src="assets/img/renders/voo-lazer-b.webp?v=20261208" alt=""></picture><svg class="rota" viewBox="0 0 3500 1951" aria-hidden="true"><path class="rede" d="M2934 752.5 L2898 807.7 L2828 858.4 L2747.5 917 L2660 975.5 L2607.5 1018.4 L2485 1053.5 L2327.5 1053.5 L2257.5 1026.6 M3004 632.9 L2992.5 655.5 L2730 682.9 L2450 702.4 L2263.5 704.3 L2001 708.2 L1820 710.2 M2807 874 L2744 876 L2660 866.2 L2485 844.8 L2310 823.3 L2123.5 816.5 M2992.5 655.5 L2961 675 L3047.8 702.8 M3047.8 702.8 L2996 727.7 L2934 752.5 M2263.5 704.3 L2263.5 659 M2001 708.2 L2001 679.5"/><g id="rotas"><!-- vista aerea nova (voo-lazer-b): cada trecho desenha so o caminho novo ate o proximo ponto; o que ja foi percorrido segue marcado --><!-- coordenadas em px da imagem 3500x1951 --><path class="leg" pathLength="1" data-t="Pórtico até o Beach Tennis Center" d="M3004 632.9 L2992.5 655.5 L2730 682.9 L2450 702.4 L2263.5 704.3 L2263.5 659"/><path class="leg" pathLength="1" data-t="Beach Tennis Center até o Social Club" d="M2263.5 659 L2263.5 704.3 L2001 708.2 L2001 679.5"/><path class="leg" pathLength="1" data-t="Social Club até o Sport Club" d="M2001 679.5 L2001 708.2 L2263.5 704.3 L2450 702.4 L2730 682.9 L2961 675 L3047.8 702.8"/><path class="leg" pathLength="1" data-t="Sport Club até o Fishing Club" d="M3047.8 702.8 L2996 727.7 L2934 752.5 L2898 807.7 L2828 858.4 L2747.5 917 L2660 975.5 L2607.5 1018.4 L2485 1053.5 L2327.5 1053.5 L2257.5 1026.6"/><path class="leg" pathLength="1" data-t="Fishing Club até os Lotes" d="M2257.5 1026.6 L2327.5 1053.5 L2485 1053.5 L2607.5 1018.4 L2660 975.5 L2747.5 917 L2807 874 L2744 876 L2660 866.2 L2485 844.8 L2310 823.3 L2123.5 816.5"/></g></svg><span id="mmdots"></span></div>
+      <button type="button" class="mapa" id="mxb" aria-label="Expandir o mapa"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Expandir</span></button>
+
+    </div>
+    <!-- texto do ponto: ancorado por baixo, para todos os pontos terminarem na mesma linha -->
+    <div class="txt" id="chtxt">
+      <div class="eb c" id="cheb"></div>
+      <h1 class="h1" id="cht"></h1>
+      <p class="lead" id="chp"></p>
+      <div class="ficha"><span class="label">No programa</span><ul id="chprog"></ul></div>
+      <div class="seg" id="chsub" role="group" aria-label="Espaços do ponto"></div>
+    </div>
+    <!-- rodape: midia a esquerda (Imagens/Planta + miniaturas), legenda e acoes a direita -->
+    <div class="strip">
+      <div class="media">
+        <div class="seg" id="chseg"><button type="button" class="on" data-v="img">Imagens</button><button type="button" data-v="plan">Planta</button></div>
+        <div class="thumbsw" id="thumbsw">
+          <button type="button" class="ico tarr" id="thl" aria-label="Imagens anteriores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <div class="thumbs" id="thumbs"></div>
+          <button type="button" class="ico tarr" id="thr" aria-label="Mais imagens"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <!-- linha do tempo da visita: Capitulo anterior · pontos da visita · Proximo capitulo -->
+      <div class="tl">
+        <button type="button" class="btn p tprev" id="prevb">Capítulo anterior</button>
+        <div class="tline" id="tline" role="list" aria-label="Capítulos da visita"></div>
+        <span class="tlc" id="tlc"></span>
+        <button type="button" class="btn p tnext" id="nextb">Próximo capítulo</button>
+      </div>
+    </div>
+    <div class="gal" id="gal">
+      <div class="track" id="track"></div>
+      <div class="gshade"></div>
+      <button type="button" class="btn o gx" id="gx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span id="gxl">Voltar ao espaço</span></button>
+      <div class="gbar"><div><b id="gname"></b><span class="status label" id="gst"></span></div><div class="gdots" id="gdots"></div><span class="gcount" id="gcount"></span></div>
+      <!-- mini carrossel: as mesmas miniaturas do capitulo, para trocar de imagem sem sair da galeria -->
+      <div class="gthumbs" id="gthumbs" role="group" aria-label="Imagens do espaço"></div>
+      <div class="ghint" id="ghint"><span class="hand"></span>Deslize para o lado</div>
+    </div>
+  </section>
+
+  <!-- 4 LOTES (atualizacao 2026-11-18, fonte em _origem/lotes-20261118 = Reserva Ribeiras Loteamento v3)
+       Painel a esquerda (filtros + roda de quadras), mapa a direita, popup ancorado no lote e bandeja de comparacao.
+       Dados: assets/js/lotes-data.js · logica: assets/js/lotes.js · estilos: assets/css/v2/lotes.css -->
+  <section class="scr" id="lotes" data-name="Lotes">
+    <div id="lt-map" aria-label="Implantação com os lotes">
+      <canvas id="lt-glow" aria-hidden="true"></canvas>
+      <div id="lt-world"><img id="lt-shadow" src="assets/img/lotes/sombra.webp" alt=""><img id="lt-bg" alt=""><canvas id="lt-canalWater" width="1690" height="1132" aria-hidden="true"></canvas><svg id="lt-svg"></svg></div>
+    </div>
+    <div class="shade t"></div>
+    <img class="logo" src="assets/img/brand/logo-sand.png" alt="Ribeiras Torres RS">
+    <div class="hint" id="lt-hint">Arraste para mover · pinça ou roda para aproximar</div>
+
+    <div class="zoom">
+      <button type="button" id="lt-zin" aria-label="Aproximar">+</button>
+      <button type="button" id="lt-zout" aria-label="Afastar">−</button>
+      <button type="button" id="lt-zfit" aria-label="Ver tudo"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button>
+    </div>
+    <div class="foot-note" id="lt-fnote">Posições e áreas ilustrativas. Distâncias aproximadas, em linha reta.</div>
+
+    <!-- bandeja de comparacao (rodape do mapa) -->
+    <div class="tray" id="lt-tray">
+      <div class="tthumbs" id="lt-tthumbs"></div>
+      <button type="button" class="btn-o" id="lt-btnCmp">Ver comparação · <b id="lt-cmpN">0</b></button>
+      <button type="button" class="btn-o clrbtn" id="lt-btnClrCmp" aria-label="Limpar comparação" title="Limpar comparação"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+    </div>
+
+    <!-- popup do lote (ancorado no lote selecionado) -->
+    <div id="lt-pop" aria-hidden="true">
+      <button type="button" class="pclose" id="lt-pclose" aria-label="Fechar"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12"/></svg></button>
+      <div class="lt"><h2 id="lt-lName">Lote</h2><span class="tag" id="lt-lTag"></span></div>
+      <div class="rows" id="lt-lRows"></div>
+      <button type="button" class="addcmp" id="lt-btnAddCmp"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.5" y="3" width="5" height="10" rx="1"/><rect x="9.5" y="3" width="5" height="10" rx="1"/></svg><span>Adicionar à comparação</span></button>
+    </div>
+
+    <!-- comparar -->
+    <div id="lt-cmp" aria-hidden="true">
+      <div class="head">
+        <div><div class="eyebrow">Comparar lotes</div><h3>Lado a lado.</h3></div>
+        <button type="button" class="btn-o" id="lt-cmpClose">Voltar à implantação</button>
+      </div>
+      <div class="ctable" id="lt-ctable"></div>
+      <p class="cnote">Imagens na mesma escala. O ponto indica o melhor valor de cada linha. Até três lotes.</p>
+    </div>
+
+    <!-- linha do tempo da visita (mesma dos pontos): Capitulo anterior · pontos · Proximo capitulo (leva ao Fim) -->
+    <div class="tl lotestl">
+      <button type="button" class="btn p tprev">Capítulo anterior</button>
+      <div class="tline" role="list" aria-label="Capítulos da visita"></div>
+      <span class="tlc"></span>
+      <button type="button" class="btn p tnext">Concluir visita</button>
+    </div>
+
+    <!-- painel -->
+    <aside id="lt-panel">
+      <div class="rtopo" aria-hidden="true"><canvas class="topo" id="topo4"></canvas></div>
+      <div class="eyebrow" id="leb">08 · Morar</div>
+      <h1>Onde a sua<br>história continua.</h1>
+      <p class="lead">Entre os canais, as alamedas e a mata. Toque em um lote ou escolha o que é importante para você.</p>
+      <div class="flabel">O lote</div>
+      <div class="filters" id="lt-filters">
+        <button type="button" class="chip" data-f="agua">Frente para a água</button>
+        <button type="button" class="chip" data-f="mata">Junto à mata</button>
+      </div>
+      <div class="flabel">Perto de</div>
+      <div class="filters" id="lt-fpoi"></div>
+      <div class="qpick"><div class="qwheel" id="lt-qwheel"><div class="qtrack" id="lt-qtrack" role="listbox" aria-label="Quadras"></div></div></div>
+      <div class="fcount" id="lt-fcount"></div>
+
+      <div class="info">
+        <figure class="local" id="lt-local"><div><img id="lt-localImg" alt=""><figcaption class="cap"><b id="lt-localName"></b><span id="lt-localTag"></span></figcaption><p id="lt-localItens"></p></div></figure>
+      </div>
+    </aside>
+  </section>
+
+  <!-- 5 REGIAO (atualizacao 2026-11-18, fonte em _origem/regiao-20261118)
+       Quatro leituras do mesmo mapa, camera fixa (three.js, vista de cima): Caminhos, Destinos, Canais, Arredores.
+       Dados: assets/js/regiao-data.js · texturas: assets/js/regiao-tex.js · logica: assets/js/regiao.js -->
+  <section class="scr" id="reg" data-name="Região" data-tab="caminhos">
+    <div class="mapbox"><div class="mapin" id="regin">
+      <!-- 2D enquanto o mapa 3D carrega (ou sem WebGL) -->
+      <img id="map2d" src="assets/img/regiao/mapa-base-2k.jpg?v=2" alt="Mapa aquarelado de Torres e do Rio Mampituba">
+      <canvas id="map3d" aria-label="Mapa de Torres e do Rio Mampituba"></canvas>
+      <div id="pinlayer">
+        <div class="home" style="left:46.7%;top:40.3%"><i></i><img src="assets/img/regiao/logo-pin.png" alt="Ribeiras"></div>
+      </div>
+    </div></div>
+
+    <aside>
+      <div class="rtopo" aria-hidden="true"><canvas class="topo" id="topo3"></canvas></div>
+      <img class="rlogo" src="assets/img/brand/logo-sand.png" alt="Ribeiras Torres RS">
+
+      <div class="pane" data-tab="canais">
+        <div class="eb c">Região · Canais</div>
+        <h2 class="h2">Navegar pela região.</h2>
+        <div class="wl">
+          <div><b>O Mampituba</b><span>O rio contorna o Ribeiras e segue até o mar, em Torres.</span></div>
+          <div><b>Saídas pelo próprio clube</b><span>Atracadouro e garagem náutica no Fishing Club. Embarque do catamarã no deck do Social Club.</span></div>
+          <div class="rio"><b>Clube do Rio</b><span>Às margens do Mampituba, perto da barra, a 12 min de catamarã do Social Club.</span><img src="assets/img/regiao/arredores/clube-rio.jpg" alt="Clube do Rio" loading="lazy"></div>
+        </div>
+        <div class="legw"><span><i></i>Canais do Mampituba</span></div>
+      </div>
+
+      <div class="pane" data-tab="destinos">
+        <div class="eb c">Região · Destinos</div>
+        <h2 class="h2">Às margens do Mampituba, perto de tudo.</h2>
+        <div class="dl" id="dl">
+          <button type="button"><b>BR-101</b><span>5<small>min</small></span></button>
+          <button type="button"><b>Centro de Torres</b><span>15<small>min</small></span></button>
+          <button type="button" data-foto="praia"><b>Clube de Praia</b><span>18<small>min</small></span></button>
+          <!-- celular: foto e texto abrem abaixo do destino (Apresentacao.pdf, pag. 25). No palco a foto vai para o cartao #rfoto -->
+          <div class="nf"><div><span>Na Av. Beira-Mar, exclusivo para os moradores: área de estar, banheiros e apoio para as famílias. O serviço de praia já funciona neste verão; a estrutura completa chega no verão de 2027/2028.</span><img src="assets/img/regiao/destinos/clube-praia.jpg" alt="Clube de Praia na Beira-Mar" loading="lazy"></div></div>
+          <button type="button" class="boat" data-foto="rio"><b>Clube do Rio<em>de catamarã</em></b><span>12<small>min</small></span></button>
+          <!-- Apresentacao.pdf, pag. 22 e 24 -->
+          <div class="nf"><div><span>Catamarã exclusivo a partir do deck do Social Club, com saídas a cada 30 minutos. Atracadouro a partir de janeiro de 2030; entrega final do clube em 2032.</span><img src="assets/img/regiao/arredores/clube-rio.jpg" alt="Clube do Rio" loading="lazy"></div></div>
+        </div>
+        <p class="small note">Tempos aproximados de carro a partir do pórtico. Clube do Rio: de catamarã, saindo do Social Club.</p>
+      </div>
+
+      <div class="pane" data-tab="arredores">
+        <div class="eb c">Região · Arredores</div>
+        <h2 class="h2">Bons vizinhos, a poucos passos.</h2>
+        <div class="wl" id="nl"></div>
+      </div>
+
+      <div class="pane on" data-tab="caminhos">
+        <div class="eb c">Região · Caminhos</div>
+        <h2 class="h2">Novos caminhos para um novo bairro.</h2>
+        <div class="lg">
+          <div><i class="sw n"></i><p><b>Vias novas</b><span>Abertas com a urbanização</span></p></div>
+          <div><i class="sw e"></i><p><b>Vias existentes</b><span>Ligação com a BR-101 e com Torres</span></p></div>
+          <div><i class="sw r"></i><p><b>Rotatórias</b><span>Organizam a chegada</span></p></div>
+        </div>
+      </div>
+
+      <button type="button" class="btn o back" data-go="mp">Voltar ao mapa</button>
+    </aside>
+
+    <!-- foto em destaque no mapa (palco): Clube de Praia e Clube do Rio, da apresentacao do cliente (Apresentacao.pdf).
+         Preenchida por regiao.js (FOTOS); no celular a foto fica dentro do painel. -->
+    <figure class="rfoto" id="rfoto" aria-live="polite"><img alt=""><figcaption><b></b><span></span></figcaption></figure>
+
+    <!-- linha do tempo da visita (mesma dos pontos): so na visita guiada; aberta pelo mapa, fica o Voltar ao mapa -->
+    <div class="tl regtl">
+      <button type="button" class="btn p tprev">Capítulo anterior</button>
+      <div class="tline" role="list" aria-label="Capítulos da visita"></div>
+      <span class="tlc"></span>
+      <button type="button" class="btn p tnext">Próximo capítulo</button>
+    </div>
+    <div class="seg" id="tabs" role="tablist">
+      <button type="button" data-t="caminhos" class="on"><i></i>Caminhos</button>
+      <button type="button" data-t="destinos"><i></i>Destinos</button>
+      <button type="button" data-t="canais"><i></i>Canais</button>
+      <button type="button" data-t="arredores"><i></i>Arredores</button>
+    </div>
+    <button type="button" class="btn p gonext" data-go="sobre"><small>Próximo</small>Quem assina<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  </section>
+
+  <!-- 6 SOBRE -->
+  <section class="scr" id="sobre" data-name="Quem assina">
+    <canvas class="topo" id="topo2"></canvas>
+    <img class="logo" src="assets/img/brand/logo-sand.png" alt="Ribeiras Torres RS">
+    <div class="wrap">
+      <div class="sig">
+        <div class="eb c">Quem assina</div>
+        <figure class="conf" role="img" aria-label="RDimer e Bloque: duas linhas que se encontram em uma">
+          <img class="l-rd" src="assets/img/brand/logo-rdimer.png" alt="">
+          <img class="l-bq" src="assets/img/brand/logo-bloque-v2.png" alt="">
+          <svg viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
+            <path class="f1" pathLength="1" d="M262 50 C 360 50, 372 110, 452 110"/>
+            <path class="f2" pathLength="1" d="M262 170 C 360 170, 372 110, 452 110"/>
+            <path class="f3" pathLength="1" d="M452 110 L 586 110"/>
+          </svg>
+          <i class="fd"></i>
+        </figure>
+        <h2 class="h2">Duas empresas, um só movimento.</h2>
+        <p class="lead">A experiência de quem ajudou a construir Torres encontra o conhecimento de quem sabe criar novos territórios, para dar vida ao primeiro endereço de permanência elevada junto ao rio Mampituba.</p>
+        <button type="button" class="btn o sm mt-btn" data-go="mp">Voltar ao mapa</button>
+      </div>
+      <div class="manif">
+        <p>Há lugares que a terra desenha. Outros, são as águas que transformam.</p>
+        <p>O rio traça caminhos, contorna margens, conduz encontros. O mar abre horizontes e leva o olhar adiante.</p>
+        <p>Entre um e outro, tudo se move. A água, os barcos, as pessoas, a vida.</p>
+        <p>É nesse encontro que nasce uma nova forma de viver Torres. Integrada às águas, à natureza e a tudo o que nos coloca em movimento.</p>
+      </div>
+    </div>
+    <!-- linha do tempo da visita (mesma dos pontos): so na visita guiada; aberta pelo mapa, fica o Voltar ao mapa -->
+    <div class="tl sobretl">
+      <button type="button" class="btn p tprev">Capítulo anterior</button>
+      <div class="tline" role="list" aria-label="Capítulos da visita"></div>
+      <span class="tlc"></span>
+      <button type="button" class="btn p tnext">Próximo capítulo</button>
+    </div>
+    <button type="button" class="btn p gonext" data-go="lotes"><small>Próximo</small>Lotes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  </section>
+
+  <!-- 7 FIM -->
+  <section class="scr" id="fim" data-name="Fechamento">
+    <img class="logo" src="assets/img/brand/logo-navy.png" alt="Ribeiras Torres RS">
+    <div class="wrap">
+      <!-- coluna principal: mensagem, resumo da visita e acoes -->
+      <div class="fimmain">
+        <div class="eb">Fim da visita</div>
+        <h1 class="h1">Leve o Ribeiras com você.</h1>
+        <p class="lead">Obrigado pela visita. O corretor continua a conversa a partir daqui, com os pontos e os lotes que você viu hoje.</p>
+        <div class="resumo">
+          <div class="rhead"><span class="label">Na sua visita</span><span class="label" id="vcount"></span></div>
+          <ol id="vlist"></ol>
+          <p class="vlots" id="vlots"></p>
+        </div>
+        <div class="acts"><button type="button" class="btn p" data-go="attract">Encerrar e recomeçar</button><button type="button" class="btn o" data-go="mp">Voltar ao mapa</button></div>
+      </div>
+      <!-- QR: leva a visita para o celular -->
+      <div class="qr"><canvas id="qr" width="29" height="29" role="img" aria-label="Código QR para xp.neorama.com/projetos/Ribeiras"></canvas><b>Sua visita no celular</b><p>Aponte a câmera para abrir a página do Ribeiras.</p><small class="label">xp.neorama.com/projetos/Ribeiras</small></div>
+    </div>
+  </section>
+
+  <!-- MENU PADRAO -->
+  <nav class="rail" id="rail" aria-label="Menu">
+    <!-- Visita guiada ao lado do Inicio: so no mapa com o Masterplan ligado (o dock da direita some) -->
+    <button type="button" class="btn rail-guided" data-go="guided">Visita guiada</button>
+    <div class="rail-main">
+      <button type="button" class="ico" data-go="attract" data-tip="Início" aria-label="Início"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.6 11 4.3a1.6 1.6 0 0 1 2 0l7.5 6.3"/><path d="M5.5 9v9.4c0 .9.7 1.6 1.6 1.6h9.8c.9 0 1.6-.7 1.6-1.6V9"/><path d="M10 20v-4.6c0-.6.4-1 1-1h2c.6 0 1 .4 1 1V20"/></svg></button>
+      <button type="button" class="btn o rail-back off" id="backb" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar</button>
+      <button type="button" class="ico rail-map" id="mapb" data-tip="Expandir mapa" aria-label="Expandir o mapa" aria-expanded="false" aria-controls="minipop"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- SAIR DA VISITA (botao de inicio dentro dos pontos) -->
+  <div id="quit" role="alertdialog" aria-modal="true" aria-labelledby="quit-t">
+    <div class="eb c">Visita guiada</div>
+    <h2 class="h2" id="quit-t">Sair da visita guiada?</h2>
+    <p class="lead">Você volta para a vista aérea do Ribeiras.</p>
+    <div class="row"><button type="button" class="btn p" id="quitok">Sim, sair</button><button type="button" class="btn o" id="quitno">Continuar visita</button></div>
+  </div>
+
+  <!-- INATIVIDADE -->
+  <div id="idle" role="alertdialog" aria-labelledby="idle-t">
+    <div class="eb c">Ainda por aqui?</div>
+    <h2 class="h2" id="idle-t">A visita recomeça em instantes.</h2>
+    <div class="ring"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="64" fill="none" stroke="rgba(218,214,197,.2)" stroke-width="2"/><circle id="ringc" cx="70" cy="70" r="64" fill="none" stroke="#DAD6C5" stroke-width="2" stroke-dasharray="402" stroke-dashoffset="0"/></svg><b id="ringn">60</b></div>
+    <div class="row"><button type="button" class="btn p" id="idlego">Continuar</button><button type="button" class="btn o" id="idlex">Recomeçar agora</button></div>
+  </div>
+</div>
+
+<noscript><p style="padding:24px;color:#F2EEE3">Esta visita interativa precisa de JavaScript ativado.</p></noscript>
+</body>
+</html>

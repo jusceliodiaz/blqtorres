@@ -1,0 +1,204 @@
+/* ---------- 5 REGIAO (atualizacao 2026-11-18) ----------
+   Fonte original: _origem/regiao-20261118 (pagina isolada). Aqui todos os estilos ficam presos a #reg
+   para nao vazar para o resto do site; as cores da tela vem das variaveis abaixo. */
+#reg{
+  --navy:#142840;--deep:#0d1b2c;--sand:#DAD6C5;--caramel:#A38B6A;--mist:#B3BFC4;--ivory:#F2EEE3;
+  --line:rgba(218,214,197,.22);--gold:#E2C47E;
+  --ease:cubic-bezier(.22,1,.36,1);--io:cubic-bezier(.65,0,.35,1);
+  background:var(--navy);color:var(--ivory);font-family:var(--f);font-weight:300
+}
+#reg button{all:unset;box-sizing:border-box;cursor:pointer;font-family:var(--f)}
+#reg button:focus-visible{outline:2px solid var(--sand);outline-offset:4px}
+#reg img{display:block;max-width:none}
+
+/* tipografia */
+#reg .eb{font:500 15px/1 var(--f);letter-spacing:.3em;text-transform:uppercase;color:var(--sand)}
+#reg .eb.c{color:var(--caramel)}
+#reg .h2{font:300 40px/1.05 var(--f);letter-spacing:-.03em;text-wrap:balance;margin-top:20px;color:var(--ivory)}
+#reg .small{font:400 16px/1.45 var(--f);color:var(--mist)}
+
+/* botoes de toque (min 64px) */
+#reg .btn{display:inline-flex;align-items:center;gap:14px;height:72px;padding:0 34px;border-radius:999px;font:400 21px/1 var(--f);letter-spacing:.01em;white-space:nowrap;transition:background .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease)}
+#reg .btn.p{background:var(--sand);color:var(--navy)}
+#reg .btn.o{border:1px solid rgba(218,214,197,.55);color:var(--ivory);background:rgba(13,27,44,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#reg .btn svg{width:22px;height:22px}
+#reg .gonext{position:absolute;right:72px;bottom:56px;z-index:4;height:84px;padding:0 36px 0 40px;font-size:22px}
+#reg .gonext small{font:500 12px/1 var(--f);letter-spacing:.24em;text-transform:uppercase;opacity:.65;margin-right:4px}
+#reg .back{position:absolute;left:64px;bottom:56px}
+#reg .rlogo{position:absolute;left:64px;top:60px;height:34px}
+
+/* seletor das 4 leituras: centralizado entre "Voltar ao mapa" e "Quem assina" */
+#reg .seg{display:inline-flex;border:1px solid rgba(218,214,197,.4);border-radius:999px;background:rgba(13,27,44,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#reg #tabs{position:absolute;left:50%;bottom:62px;transform:translateX(-50%);z-index:5;padding:6px;gap:2px}
+#reg #tabs button{height:60px;padding:0 30px;border-radius:999px;font:400 19px/1 var(--f);color:var(--sand);display:flex;align-items:center;gap:10px;transition:all .35s var(--ease)}
+#reg #tabs button.on{background:var(--sand);color:var(--navy)}
+#reg #tabs button i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.45}
+#reg #tabs button.on i{opacity:1}
+
+/* ============ MAPA ============ */
+#reg .mapbox{position:absolute;inset:0;overflow:hidden}
+#reg .mapin{position:absolute;inset:0;transition:transform 1.4s var(--io);transform-origin:46.7% 40.3%}
+#reg .mapin #map2d{position:absolute;left:50%;top:50%;height:157.64%;width:auto;transform:translate(-52.38%,-36.68%)}
+#reg #map3d{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s var(--io);touch-action:none}
+#reg.gl #map3d{opacity:1}
+#reg.gl .mapin{transform:none!important}
+/* pins em HTML, posicionados pela projecao da camera (so aparecem com o mapa 3D pronto) */
+#reg #pinlayer{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s var(--io)}
+#reg.gl #pinlayer,#reg.d2 #pinlayer{opacity:1}
+#reg #pinlayer>*{position:absolute;transform:translate(-50%,-50%)}
+/* RIBEIRAS: capsula navy com o logo; o ponto fica sobre a ancora */
+#reg #pinlayer>.home{display:flex;flex-direction:row-reverse;align-items:center;gap:9px;height:34px;padding:0 7px 0 15px;border-radius:999px;background:rgba(13,27,44,.9);border:1px solid rgba(218,214,197,.6);box-shadow:0 8px 26px rgba(13,27,44,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transform:translate(calc(-100% + 13px),-50%);transition:opacity .6s}
+#reg .home i{position:relative;display:block;width:12px;height:12px;border-radius:50%;background:var(--sand);flex:none}
+#reg .home i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--sand);animation:ping 2.6s var(--ease) infinite}
+#reg .home img{display:block;height:16px;width:auto}
+#reg :is(.dest,.orig){width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid #2C7BD0;box-shadow:0 0 0 2px rgba(20,40,64,.45);opacity:0;transition:opacity .5s}
+#reg :is(.dest,.orig).on{opacity:1}
+/* arredores: pilula com numero, haste e ponto, como os pins do masterplan */
+#reg .near{opacity:0;transition:opacity .6s var(--ease)}
+#reg[data-tab=arredores] .near:not(.rio),#reg[data-tab=canais] .near.rio{opacity:1}
+#reg .near.rio .lb{padding:0 14px;cursor:default;pointer-events:none}
+#reg .near .w{position:absolute;left:0;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+#reg .near .lb{display:flex;align-items:center;gap:7px;height:35px;padding:0 14px 0 6px;border-radius:999px;background:rgba(13,27,44,.88);border:1px solid rgba(218,214,197,.55);font:400 13px/1 var(--f);color:var(--ivory);white-space:nowrap;transition:all .35s var(--ease);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:auto;cursor:pointer}
+#reg .near .lb i{font:500 10px/1 var(--f);font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--sand);color:var(--navy)}
+#reg .near .st{width:2px;height:32px;background:var(--navy)}
+#reg .near .pt{position:absolute;left:0;top:0;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--navy);border:2px solid var(--sand);box-shadow:0 0 0 3px rgba(20,40,64,.3)}
+#reg .near .pt::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1.5px solid var(--navy);animation:ping 2.8s var(--ease) infinite}
+#reg .near.on .pt{background:var(--ivory);border-color:var(--navy)}
+#reg .near.on .lb{background:var(--sand);color:var(--navy);border-color:var(--sand)}
+#reg .near.on .lb i{background:var(--navy);color:var(--sand)}
+/* caminhos: setas de entrada */
+#reg .ent{width:40px;height:40px;border-radius:50%;background:var(--ivory);color:var(--navy);display:grid;place-items:center;box-shadow:0 4px 18px rgba(13,27,44,.45);opacity:0;transform:translate(-50%,-50%) scale(.4);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+#reg .ent.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#reg .ent svg{width:22px;height:22px;transition:none}
+#reg .ent::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid var(--ivory);opacity:0}
+#reg .ent.on::after{animation:ping 2.4s var(--ease) infinite}
+
+/* ============ PAINEL LATERAL ============ */
+#reg aside{position:absolute;left:0;top:0;bottom:0;width:450px;background:linear-gradient(90deg,rgba(20,40,64,.97) 0%,rgba(20,40,64,.93) 86%,rgba(20,40,64,0) 100%);z-index:3}
+#reg .pane{position:absolute;left:64px;right:90px;top:160px;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .6s var(--io),transform .6s var(--io)}
+#reg .pane.on{opacity:1;transform:none;pointer-events:auto;transition-delay:.15s}
+#reg .dl{margin-top:44px;border-top:1px solid var(--line)}
+#reg .dl button{display:grid;grid-template-columns:1fr auto;column-gap:14px;align-items:center;width:100%;height:96px;border-bottom:1px solid var(--line);color:var(--sand);transition:color .3s,padding .3s var(--ease),background .3s}
+#reg .dl button b{font:300 23px/1.1 var(--f)}
+#reg .dl button span{font:300 34px/1 var(--f);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#reg .dl button span small{font-size:18px;letter-spacing:0;margin-left:6px;color:var(--mist)}
+#reg .dl button.on{color:var(--ivory);padding-left:12px;background:rgba(218,214,197,.06)}
+#reg .note{margin-top:22px}
+#reg .wl{margin-top:40px;border-top:1px solid var(--line)}
+#reg .wl>*{display:block;width:100%;padding:22px 0;border-bottom:1px solid var(--line);transition:padding .3s var(--ease),background .3s}
+#reg .wl b{display:block;font:300 28px/1.15 var(--f);color:var(--ivory)}
+#reg .wl span{display:block;font:300 17px/1.5 var(--f);color:var(--sand);margin-top:8px}
+#reg .wl button{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:start}
+#reg .wl button i{font:500 13px/1 var(--f);font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(218,214,197,.5);color:var(--sand);margin-top:-3px}
+#reg .wl button.on{padding-left:16px;background:rgba(218,214,197,.06)}
+#reg .wl button.on i{background:var(--sand);color:var(--navy);border-color:var(--sand)}
+#reg #nl{margin-top:28px}
+/* legenda dos caminhos */
+#reg .lg{margin-top:40px;border-top:1px solid var(--line)}
+#reg .lg div{display:grid;grid-template-columns:64px 1fr;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+#reg .lg b{font:300 26px/1.15 var(--f)}
+#reg .lg span{display:block;font:300 16px/1.45 var(--f);color:var(--sand);margin-top:6px}
+#reg .lg .sw{height:12px;border-radius:6px}
+#reg .lg .sw.n{background:#6FA8F0;height:7px}
+#reg .lg .sw.e{background:#fff;height:4px;width:48px}
+#reg .lg .sw.r{width:26px;height:26px;border-radius:50%;border:3px solid #E6E6E6;background:transparent}
+#reg .replay{margin-top:30px;height:60px;padding:0 24px;font-size:17px}
+#reg .legw{display:flex;gap:22px;margin-top:26px;font:400 15px/1 var(--f);color:var(--sand)}
+#reg .legw span{display:flex;align-items:center;gap:10px}
+#reg .legw i{width:26px;height:8px;border-radius:4px;background:#2f6f86}
+
+/* ---------- celular: mapa em cima, painel como folha embaixo ---------- */
+body.fluid #reg aside{top:auto;bottom:0;right:0;width:auto;height:54%;background:rgba(20,40,64,.97);border-radius:24px 24px 0 0;overflow-y:auto;overscroll-behavior:contain}
+body.fluid #reg .rlogo{display:none}
+body.fluid #reg .pane{position:relative;left:auto;right:auto;top:auto;padding:24px var(--gutter) 0;display:none}
+body.fluid #reg .pane.on{display:block}
+body.fluid #reg .h2{font-size:28px;margin-top:12px}
+body.fluid #reg .eb{font-size:12px}
+body.fluid #reg .dl,body.fluid #reg .wl,body.fluid #reg .lg{margin-top:18px}
+body.fluid #reg .dl button{height:64px}
+body.fluid #reg .dl button b{font-size:18px}
+body.fluid #reg .dl button span{font-size:26px}
+body.fluid #reg .wl>*{padding:14px 0}
+body.fluid #reg .wl b{font-size:20px}
+body.fluid #reg .wl span,body.fluid #reg .lg span{font-size:14px}
+body.fluid #reg .lg div{padding:12px 0}
+body.fluid #reg .lg b{font-size:20px}
+body.fluid #reg .back{position:relative;left:auto;bottom:auto;display:flex;justify-content:center;margin:20px var(--gutter) var(--edge-bottom);height:56px;font-size:17px}
+body.fluid #reg #tabs{bottom:calc(54% + 12px);left:var(--gutter);right:var(--gutter);transform:none;overflow-x:auto;scrollbar-width:none}
+body.fluid #reg #tabs::-webkit-scrollbar{display:none}
+body.fluid #reg #tabs button{height:44px;padding:0 16px;font-size:15px;flex:none}
+body.fluid #reg .gonext{display:none}
+body.fluid #reg .near .lb{height:38px;font-size:14px}
+body.fluid #reg #pinlayer>.home{height:42px;padding:0 16px 0 9px}
+body.fluid #reg .home img{height:20px}
+
+/* arredores: sanfona no painel; clicar no lugar abre o texto e a foto, clicar de novo fecha */
+#reg .wl>.nf{display:grid;grid-template-rows:0fr;padding:0;margin:0;border-bottom:0;transition:grid-template-rows .55s var(--ease)}
+#reg .wl>.nf>div{overflow:hidden;min-height:0}
+#reg .wl>.nf span{margin:16px 0 18px;font:300 15px/1.45 var(--f)}
+#reg .wl>.nf img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin:0 0 20px;opacity:0;transform:translateY(-6px);transition:opacity .5s .15s,transform .5s .15s var(--ease)}
+#reg .wl>.nf.on{grid-template-rows:1fr;border-bottom:1px solid var(--line)}
+#reg .wl>.nf.on img{opacity:1;transform:none}
+#reg .wl button p b{font-size:28px}
+body.fluid #reg .wl>.nf span{font-size:14px}
+/* abas sem o ponto */
+#reg #tabs button i{display:none}
+
+/* leituras (Caminhos, Destinos, Canais, Arredores) no alto, centralizadas */
+#reg #tabs{top:var(--edge-top);bottom:auto}
+/* linha do tempo da visita embaixo (Capitulo anterior · pontos · Proximo capitulo), como nos pontos */
+#reg .regtl{position:absolute;left:64px;right:72px;bottom:56px;z-index:5}
+#reg .tline .nd{box-sizing:border-box;cursor:pointer}
+#reg .tl .btn{justify-content:center}
+/* aberta pelo mapa: sem linha do tempo, fica so o Voltar ao mapa; na visita, o Voltar do painel e o Proximo antigo saem */
+#reg.frommap .regtl{display:none}
+#reg:not(.frommap) .gonext{display:none}
+body:not(.fluid) #reg:not(.frommap) .back{display:none}
+/* celular: leituras no alto (abaixo do logo) e linha do tempo presa ao pe da folha */
+body.fluid #reg #tabs{top:calc(var(--edge-top) + 52px);bottom:auto}
+body.fluid #reg .regtl{left:0;right:0;bottom:0;padding:10px var(--gutter) calc(var(--edge-bottom) + 6px);background:rgba(20,40,64,.98);gap:12px;flex-wrap:wrap}
+body.fluid #reg .regtl .tline{order:-1;flex:none;width:calc(100% - 16px);margin:4px 8px 8px}
+body.fluid #reg .regtl .tlc{display:none}
+body.fluid #reg .regtl .btn{flex:1;height:48px;font-size:15px;padding:0 14px}
+body.fluid #reg:not(.frommap) aside{padding-bottom:130px}
+/* faixa escura no pe do mapa: a linha do tempo (pontos vazados e tracejado) fica legivel sobre a aquarela clara */
+body:not(.fluid) #reg:not(.frommap) .mapbox::after{content:"";position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(0deg,rgba(13,27,44,.92) 0%,rgba(13,27,44,.6) 45%,rgba(13,27,44,0) 100%);pointer-events:none;z-index:2}
+/* painel lateral: as mesmas linhas do fundo do Quem assina, na mesma escala, sumindo junto com o fade do painel */
+#reg .rtopo{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 80%,transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 80%,transparent 100%)}
+#reg .rtopo canvas.topo{inset:auto;left:0;top:0;width:1920px;height:1080px}
+body.fluid #reg .rtopo{display:none}
+
+/* escala dos botoes (ver --bz/--bf no fim de app.css) */
+body:not(.fluid) #reg .btn{height:calc(72px * var(--bz));padding:0 calc(34px * var(--bz));font-size:calc(21px * var(--bf))}
+body:not(.fluid) #reg #tabs button{height:calc(60px * var(--bz));padding:0 calc(30px * var(--bz));font-size:calc(19px * var(--bf))}
+/* Destinos: trajeto de catamara (Clube do Rio) com o meio de transporte embaixo do nome */
+#reg .dl button b em{display:block;margin-top:6px;font:300 15px/1.2 var(--f);font-style:normal;letter-spacing:.02em;color:var(--mist)}
+body.fluid #reg .dl button b em{font-size:13px;margin-top:3px}
+
+/* ---------- Clube de Praia e Clube do Rio com foto (Apresentacao.pdf, 08/12/2026) ---------- */
+/* celular: Destinos abrem foto e texto abaixo do destino (mesma sanfona dos Arredores); Canais mostra a foto do Clube do Rio */
+#reg .dl>.nf{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+#reg .dl>.nf>div{overflow:hidden;min-height:0}
+#reg .dl>.nf span{display:block;margin:16px 0 14px;font:300 14px/1.45 var(--f);color:var(--sand)}
+#reg .dl>.nf img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:0 0 18px;opacity:0;transform:translateY(-6px);transition:opacity .5s .15s,transform .5s .15s var(--ease)}
+#reg .dl>.nf.on{grid-template-rows:1fr;border-bottom:1px solid var(--line)}
+#reg .dl>.nf.on img{opacity:1;transform:none}
+#reg .wl>.rio img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-top:16px}
+/* palco: o painel de 450 px nao comporta a foto; ela vai para um cartao em destaque no canto direito do mapa (#rfoto),
+   a direita do rio, sem cobrir a rota nem a tag do Clube do Rio */
+body:not(.fluid) #reg .dl>.nf,body:not(.fluid) #reg .wl>.rio img,body:not(.fluid) #reg #nl img[src*="clube-rio"]{display:none}
+/* palco, Arredores: o 04 Clube do Rio so marca a tag no mapa, sem texto no painel (09/12/2026) */
+body:not(.fluid) #reg #nl .nf[data-id="clube-rio"]{display:none}
+#reg .rfoto{display:none}
+body:not(.fluid) #reg .rfoto{display:block;position:absolute;right:var(--panel-x,72px);top:var(--panel-y,206px);width:320px;margin:0;z-index:4;
+  background:rgba(20,40,64,.95);border-radius:16px;overflow:hidden;box-shadow:0 24px 64px rgba(8,18,32,.45);
+  opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .5s var(--io),transform .5s var(--io)}
+body:not(.fluid) #reg .rfoto.on{opacity:1;transform:none;transition-delay:.15s}
+#reg .rfoto img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+/* cartao estreito (320 px, 09/12/2026): fica a direita da rota do catamara, sem cobrir o rio */
+#reg .rfoto figcaption{padding:18px 22px 22px}
+#reg .rfoto b{display:block;font:300 24px/1.15 var(--f);color:var(--ivory)}
+#reg .rfoto span{display:block;margin-top:8px;font:300 15px/1.45 var(--f);color:var(--sand)}
+body.tab #reg .rfoto{width:360px}
+body.tab #reg .rfoto b{font-size:27px}
+body.tab #reg .rfoto span{font-size:17px}

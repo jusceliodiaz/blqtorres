@@ -1,0 +1,164 @@
+/* =====================================================================
+   RIBEIRAS · DESIGN TOKENS (V2)
+   Fonte unica de verdade para cor, tipo, espaco, forma e movimento.
+   Componentes NAO usam valores soltos: sempre var(--token).
+
+   Dois contextos:
+   - palco (padrao): px do palco 1920x1080, escalado pelo JS (totem/desktop)
+   - body.fluid: px reais de celular/tablet (redefine so o que muda)
+   ===================================================================== */
+
+@font-face{font-family:"Nohemi";src:url("../../fonts/Nohemi-Light.woff2") format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Nohemi";src:url("../../fonts/Nohemi-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Nohemi";src:url("../../fonts/Nohemi-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+
+:root{
+  color-scheme:dark;
+
+  /* ---- 1. Primitivos da marca (MIV) — nao usar direto nos componentes ---- */
+  --navy:#142840;     /* MIV 01 */
+  --deep:#0d1b2c;
+  --sand:#DAD6C5;     /* MIV 02 */
+  --caramel:#A38B6A;  /* MIV 03 */
+  --mist:#B3BFC4;     /* MIV 04 */
+  --sage:#B1AF96;     /* MIV 05 */
+  --terra:#AA7550;    /* MIV 06 */
+  --ivory:#F2EEE3;
+  --leaf:#9FB98A;
+  --deep-rgb:13,27,44;
+  --sand-rgb:218,214,197;
+
+  /* ---- 2. Cores semanticas ---- */
+  --bg:var(--deep);
+  --surface:var(--navy);
+  --surface-2:var(--deep);
+  --surface-light:var(--ivory);
+  --text:var(--ivory);
+  --text-2:var(--sand);          /* secundario */
+  --text-3:var(--mist);          /* apoio / legendas */
+  --text-inverse:var(--navy);
+  --accent:var(--caramel);
+  --accent-2:var(--terra);
+  --tag:var(--sage);
+  --ok:var(--leaf);
+
+  --border:rgba(var(--sand-rgb),.22);
+  --border-strong:rgba(var(--sand-rgb),.5);
+  --fill-subtle:rgba(var(--sand-rgb),.08);
+  --track:rgba(var(--sand-rgb),.3);
+
+  /* vidro e veus: 3 niveis em vez de 18 opacidades soltas */
+  --glass:rgba(var(--deep-rgb),.72);
+  --glass-strong:rgba(var(--deep-rgb),.9);
+  --scrim-1:rgba(var(--deep-rgb),.35);
+  --scrim-2:rgba(var(--deep-rgb),.6);
+  --scrim-3:rgba(var(--deep-rgb),.88);
+  --text-shadow:0 2px 24px rgba(var(--deep-rgb),.6);
+
+  --focus:var(--sand);
+
+  /* ---- 3. Tipografia: uma familia, escala unica ---- */
+  --f:"Nohemi","Helvetica Neue",Arial,sans-serif;
+  --fs-micro:12px;     /* tags, contadores */
+  --fs-eyebrow:14px;   /* sobretitulos em caixa alta */
+  --fs-caption:16px;   /* legendas, ajuda */
+  --fs-body:18px;      /* texto de interface */
+  --fs-ui:18px;        /* botoes */
+  --fs-lead:25px;      /* paragrafo de abertura */
+  --fs-h4:30px;
+  --fs-h3:44px;
+  --fs-h2:64px;
+  --fs-h1:104px;
+  --fs-display:120px;
+
+  --lh-solid:1;
+  --lh-heading:1.04;
+  --lh-body:1.5;
+  --tr-display:-.035em;
+  --tr-heading:-.025em;
+  --tr-label:.2em;
+  --tr-eyebrow:.3em;
+
+  /* ---- 4. Espaco (base 4/8) ---- */
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px;
+  --s-6:32px; --s-7:48px; --s-8:64px; --s-9:96px;
+  --gutter:72px;          /* margem lateral das telas */
+  --edge-top:56px;
+  --edge-bottom:56px;
+
+  /* ---- 5. Controles: 3 alturas em vez de 8 ----
+     Padrao = MODO DESKTOP (mouse). body.touch aumenta tudo para toque. */
+  /* desktop (tecla D) = 40% do touch original; texto reduz menos para continuar legivel */
+  --fs-ui:12px;
+  --ctl-sm:22px; --ctl-md:26px; --ctl-lg:32px;
+  --pad-sm:9px; --pad-md:12px; --pad-lg:16px;
+  --icon:13px;
+  --pin-h:44px; --pin-num:30px; --pin-fs:16px;   /* pontos do mapa */
+  --lot:32px;                                     /* alvo do lote */
+  --rail-w:var(--ctl-md);                         /* menu do canto (1 coluna) */
+  --rail-h:calc(var(--ctl-md) * 2 + var(--s-2));  /* Inicio + Mapa */
+  --peek-w:300px; --peek-img:150px;               /* previa do ponto */
+
+  /* ---- 6. Forma ---- */
+  --r-sm:10px; --r-md:16px; --r-lg:24px; --r-pill:999px;
+  --blur:12px;
+  --shadow:0 24px 64px rgba(0,0,0,.4);
+
+  /* ---- 7. Movimento: curvas + 5 duracoes ---- */
+  --ease:cubic-bezier(.22,1,.36,1);   /* saida suave (UI) */
+  --io:cubic-bezier(.65,0,.35,1);     /* entra-e-sai (cenas) */
+  --t-fast:.3s;     /* estados de botao */
+  --t-base:.6s;     /* paineis, overlays */
+  --t-slow:1.2s;    /* elementos de tela */
+  --t-screen:1.4s;  /* troca de tela */
+  --t-scene:2.2s;   /* renders */
+}
+
+/* ---- MODO TOUCH (palco): controles grandes para dedo ---- */
+/* botoes a 50% do tamanho original (56/64/80) */
+body.touch{
+  --fs-ui:14px;
+  --ctl-sm:28px; --ctl-md:32px; --ctl-lg:40px;
+  --pad-sm:11px; --pad-md:15px; --pad-lg:20px;
+  --icon:16px;
+  --pin-h:56px; --pin-num:40px; --pin-fs:19px;
+  --lot:48px;
+  --peek-w:380px; --peek-img:200px;
+}
+
+/* ---- Contexto fluido (celular/tablet): so o que muda ---- */
+body.fluid{
+  --fs-micro:12px;
+  --fs-eyebrow:12px;
+  --fs-caption:14px;
+  --fs-body:16px;
+  --fs-ui:16px;
+  --fs-lead:18px;
+  --fs-h4:22px;
+  --fs-h3:28px;
+  --fs-h2:clamp(30px,8vw,44px);
+  --fs-h1:clamp(36px,10.5vw,64px);
+  --fs-display:clamp(40px,12vw,76px);
+  --tr-eyebrow:.24em;
+
+  --gutter:20px;
+  --edge-top:calc(16px + env(safe-area-inset-top,0px));
+  --edge-bottom:calc(16px + env(safe-area-inset-bottom,0px));
+
+  --ctl-sm:44px; --ctl-md:48px; --ctl-lg:52px;
+  --pad-sm:16px; --pad-md:18px; --pad-lg:22px;
+  --icon:18px;
+  --pin-h:48px; --pin-num:32px; --pin-fs:17px;
+  --lot:36px;
+  --r-lg:20px;
+}
+
+/* ---- MODO TOUCH no fluido ---- */
+body.fluid.touch{
+  --fs-ui:17px;
+  --ctl-sm:52px; --ctl-md:56px; --ctl-lg:64px;
+  --pad-sm:20px; --pad-md:24px; --pad-lg:28px;
+  --icon:22px;
+  --pin-h:60px; --pin-num:42px; --pin-fs:20px;
+  --lot:48px;
+}

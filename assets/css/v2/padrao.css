@@ -1,0 +1,140 @@
+/* =====================================================================
+   RIBEIRAS · PADRAO UNICO ENTRE AS TELAS DA VISITA (2026-11-19)
+   Carregado por ultimo: estas regras valem sobre as de cada tela (app, regiao, lotes).
+   Linha do tempo, Capitulo anterior/Proximo, logo e painel lateral ficam no mesmo
+   lugar e no mesmo tamanho em Capitulos, Regiao, Quem assina e Lotes.
+   So o palco (body:not(.fluid)); o celular segue com as regras proprias.
+   ===================================================================== */
+:root{
+  --tl-x:72px;        /* margem lateral da linha do tempo (= --gutter do palco) */
+  --tl-bottom:32px;   /* distancia da linha do tempo ate o pe da tela */
+  --logo-x:72px;--logo-y:60px;--logo-h:34px;
+  --panel-w:450px;    /* painel lateral da Regiao e de Lotes */
+  --panel-x:72px;     /* respiro esquerdo do texto do painel (= coluna de texto dos capitulos) */
+  --panel-y:160px;    /* sobretitulo do painel */
+}
+/* botoes da linha do tempo: largura fixa, para a linha comecar e terminar no mesmo x em todas as telas */
+body{--tl-btn-w:calc(var(--cta-fs) * 8.6 + var(--cta-pad) * 2)}
+
+/* ---------- linha do tempo: mesma posicao em todas as telas ---------- */
+body:not(.fluid) #ch .strip{left:var(--tl-x);right:var(--tl-x);bottom:var(--tl-bottom)}
+body:not(.fluid) :is(#reg .regtl,#sobre .sobretl,#lotes .lotestl){position:absolute;left:var(--tl-x);right:var(--tl-x);bottom:var(--tl-bottom)}
+body:not(.fluid) :is(#ch,#reg,#sobre,#lotes) .tl{gap:32px}
+
+/* Capitulo anterior / Proximo capitulo: mesmo tamanho, cor e texto em todas as telas */
+body:not(.fluid) :is(#ch,#reg,#sobre,#lotes) .tl .btn{width:var(--tl-btn-w);height:var(--cta-h);padding:0;gap:0;justify-content:center;
+  font:400 var(--cta-fs)/1 var(--f);letter-spacing:0;background:var(--cta-bg);color:var(--navy);border:0}
+@media (hover:hover){body:not(.fluid) :is(#ch,#reg,#sobre,#lotes) .tl .btn:hover{background:#fff}}
+
+/* pontos e trilho mais sutis */
+:is(#ch,#reg,#sobre,#lotes) .tline .ln{border-top:1px dashed rgba(218,214,197,.3)}
+:is(#ch,#reg,#sobre,#lotes) .tline .ln.done{border-top:1.5px solid rgba(218,214,197,.7)}
+:is(#ch,#reg,#sobre,#lotes) .tline .nd{width:10px;height:10px;border:1px solid rgba(218,214,197,.5)}
+:is(#ch,#reg,#sobre,#lotes) .tline .nd.done{background:rgba(218,214,197,.8);border-color:transparent}
+:is(#ch,#reg,#sobre,#lotes) .tline .nd.on{background:var(--ivory,#F2EEE3);border-color:var(--ivory,#F2EEE3);transform:scale(1.2);box-shadow:0 0 0 4px rgba(242,238,227,.12)}
+:is(#ch,#reg,#sobre,#lotes) .tlc{font-size:13px;opacity:.6}
+
+/* ---------- imagens dos capitulos: sem zoom nem deslize, sempre no mesmo enquadramento ----------
+   (!important vence tambem as animacoes do JS: chegada, troca de imagem e troca de ponto) */
+#ch .hero img,#ch .hero img.on,#ch .hero img.out,#ch .hero.land img.on,#ghost img{transform:none!important;animation:none!important}
+
+/* ---------- logo: mesmo lugar e tamanho em todas as telas da visita ---------- */
+body:not(.fluid) :is(#mp,#ch,#sobre,#lotes,#fim) .logo,body:not(.fluid) #reg .rlogo{left:var(--logo-x);top:var(--logo-y);height:var(--logo-h)}
+
+/* ---------- Regiao: leituras centralizadas no pe da tela, logo acima da linha do tempo ---------- */
+body:not(.fluid) #reg #tabs{top:auto;left:50%;transform:translateX(-50%);bottom:calc(var(--tl-bottom) + var(--cta-h) + 24px)}
+/* aberta pelo mapa (sem linha do tempo): na altura dos botoes do pe */
+body:not(.fluid) #reg.frommap #tabs{bottom:calc(var(--edge-bottom) + 1px)}
+body:not(.fluid) #reg aside{width:var(--panel-w)}
+body:not(.fluid) #reg .pane{left:var(--panel-x);top:var(--panel-y)}
+body:not(.fluid) #reg .back{left:var(--panel-x)}
+
+/* ---------- Lotes: painel com a mesma largura e o mesmo respiro da Regiao ---------- */
+body:not(.fluid) #lotes #lt-panel{width:var(--panel-w);padding:var(--panel-y) 40px 150px var(--panel-x)}
+body:not(.fluid) #lotes #lt-panel h1{margin-top:20px}
+body:not(.fluid) #lotes #lt-panel .lead{margin-top:20px}
+body:not(.fluid) #lotes #lt-panel .flabel{margin-top:28px}
+body:not(.fluid) #lotes #lt-panel .flabel+.filters{margin-top:12px}
+body:not(.fluid) #lotes #lt-panel .qpick{margin-top:28px}
+/* o mapa e tudo que se alinhava a borda do painel antigo (384px) acompanham a nova largura */
+body:not(.fluid) #lotes :is(#lt-map,#lt-cmp){left:var(--panel-w);width:calc(100% - var(--panel-w))}
+body:not(.fluid) #lotes :is(.shade,.tray){left:var(--panel-w);width:calc(100% - var(--panel-w))}
+body:not(.fluid) #lotes::after{left:var(--panel-w)}
+body:not(.fluid) #lotes .hint{left:calc(var(--panel-w) + (100% - var(--panel-w)) / 2)}
+body:not(.fluid) #lotes .foot-note{left:calc(var(--panel-w) + 72px)}
+
+/* ---------- Quem assina: textos menores ---------- */
+body:not(.fluid) #sobre .sig .h2{font-size:48px}
+body:not(.fluid) #sobre .sig .lead{font-size:20px;max-width:36ch}
+body:not(.fluid) #sobre .manif{font-size:22px;line-height:1.5}
+body:not(.fluid) #sobre .manif p{margin-bottom:var(--s-5)}
+body:not(.fluid) #sobre .manif p:first-child{font-size:32px;line-height:1.2}
+
+/* ---------- Masterplan em tela mais estreita que 16:9 (iPad 4:3) ----------
+   o mapa cabe na largura (todos os pontos visiveis); as faixas de cima e de baixo
+   mostram a mesma imagem desfocada, e a borda da imagem nitida se dissolve nela */
+body.mpfit #world::before{content:"";position:absolute;inset:-60px;background:url(../../img/renders/m/voo-lazer-b.webp?v=20261208) center/cover no-repeat;filter:blur(36px) saturate(.9) brightness(.8);pointer-events:none}
+body.mpfit #cam img,body.mpfit #cam video{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
+
+/* ---------- uso offline: pilula de progresso do download (assets/js/offline.js) ---------- */
+.offpill{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:9999;display:flex;flex-direction:column;gap:8px;
+  padding:12px 16px;border-radius:14px;background:rgba(20,40,64,.82);border:1px solid rgba(218,214,197,.25);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  color:#F2EEE3;font:400 13px/1.2 var(--f,system-ui);pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.offpill.on{opacity:1;transform:none}
+.offpill .bar{display:block;width:240px;height:3px;border-radius:2px;background:rgba(218,214,197,.2);overflow:hidden}
+.offpill .bar i{display:block;height:100%;width:0;background:#DAD6C5;transition:width .3s}
+.offpill[data-state=ok] .bar i{background:#9BC59D}
+.offpill[data-state=err] .bar i{background:#D98C6F}
+
+/* =====================================================================
+   TABLET DEITADO (body.tab, ex.: Redmi Pad 2 ~1024x640)
+   Mesmo layout do palco (menus a esquerda, abas da Regiao no pe), mas o palco fica a ~53%:
+   botoes e textos de interface crescem para continuar legiveis e faceis de tocar.
+   So vale no tablet; totem/desktop e celular nao mudam.
+   ===================================================================== */
+body.tab,body.tab.touch{
+  --bz:.85;--bf:1.15;
+  --fs-micro:18px;--fs-eyebrow:20px;--fs-caption:24px;--fs-body:28px;--fs-ui:24px;--fs-lead:34px;
+  --ctl-sm:48px;--ctl-md:56px;--ctl-lg:68px;
+  --pad-sm:18px;--pad-md:24px;--pad-lg:30px;
+  --icon:26px;
+  --pin-h:80px;--pin-num:56px;--pin-fs:28px;
+  --lot:72px;
+  --peek-w:560px;--peek-img:280px;
+  --panel-w:600px;
+}
+/* textos pequenos com tamanho fixo em px: ~1,4x no tablet */
+body.tab :is(#reg .pane .eb,#lotes .eyebrow,#ch .ficha .label){font-size:22px}
+body.tab :is(#reg .pane span,#reg .pane small,#reg .pane p.small,#reg .legw span){font-size:22px}
+body.tab :is(#ch,#reg,#sobre,#lotes) .tlc{font-size:20px;opacity:.7}
+body.tab #ch .mini .mapa span{font-size:20px}
+body.tab #sobre .gonext small{font-size:17px}
+body.tab #lotes .flabel{font-size:17px}
+body.tab #lotes .foot-note{font-size:17px}
+body.tab #lotes :is(.cnote,.addcmp span){font-size:21px}
+body.tab #lotes .chip{font-size:21px}
+body.tab #lotes .hint{font-size:22px}
+body.tab #lotes #lt-panel .lead{font-size:24px}
+body.tab #lotes .qw{font-size:23px}
+
+/* =====================================================================
+   INICIO E VOLTAR A ESQUERDA, ABAIXO DO LOGO (pedido do cliente, 04/12/2026)
+   O menu (Inicio + Voltar) sai do canto direito e fica em linha logo abaixo do RIBEIRAS,
+   em todas as telas do palco. Os paineis da Regiao e de Lotes descem para dar espaco.
+   O botao Visita guiada do mapa continua no canto direito (app-v2.js o tira do menu no palco).
+   ===================================================================== */
+:root{--rail-y:calc(var(--logo-y) + var(--logo-h) + 22px);--panel-y:206px}
+body:not(.fluid) .rail{left:var(--logo-x);right:auto;top:var(--rail-y);align-items:flex-start}
+body:not(.fluid) .rail-main{flex-direction:row;align-items:center;gap:12px}
+body:not(.fluid) .rail .ico::after{right:auto;left:50%;top:calc(100% + 8px);transform:translate(-50%,-4px)}
+@media (hover:hover){body:not(.fluid) .rail .ico:hover::after{transform:translate(-50%,0)}}
+.rail-back{height:var(--ctl-md);padding:0 22px 0 16px;gap:10px;font-size:var(--fs-body)}
+.rail-back svg{width:20px;height:20px}
+.rail-back.off{display:none}
+@media (hover:hover){.rail-back:hover{border-color:var(--sand)}}
+/* Visita guiada (mapa com o Masterplan ligado): no canto direito do palco, onde ficava o menu */
+body:not(.fluid) #stage > .rail-guided{position:absolute;right:var(--gutter);left:auto;top:var(--edge-top);z-index:15}
+/* Tela final (fundo areia): o conteudo comeca na mesma altura dos paineis das outras telas, abaixo de Inicio + Voltar,
+   e os dois botoes ficam solidos em azul, como o "Encerrar e recomecar" (o vidro escuro com borda clara e das telas escuras) (07/12/2026) */
+body:not(.fluid) #fim .wrap{top:var(--panel-y);padding-right:220px} /* QR mais para a esquerda, com mais margem a direita (08/12/2026) */
+body:not(.fluid):has(#fim.on) .rail :is(.ico,.rail-back){background:var(--surface);border-color:var(--surface);color:var(--sand);-webkit-backdrop-filter:none;backdrop-filter:none}

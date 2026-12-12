@@ -1,0 +1,18 @@
+# Fica fora do deploy (Vercel) e do git: tudo o que nao e o site
+old/
+tools/
+.claude/
+.vscode/
+.vercel/
+*.md
+*.py
+*.bat
+
+# SO / segredos
+Thumbs.db
+desktop.ini
+.DS_Store
+.env
+.env.*
+*.pem
+*.key

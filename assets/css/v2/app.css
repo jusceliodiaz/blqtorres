@@ -1,0 +1,691 @@
+/* =====================================================================
+   RIBEIRAS · APP (V2) — componentes e telas, so com tokens
+   Ordem: base > palco > tipografia > componentes > telas > fluido
+   ===================================================================== */
+
+/* ---------- base ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text)}
+body{font-family:var(--f);font-weight:300;-webkit-font-smoothing:antialiased;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{all:unset;box-sizing:border-box;cursor:pointer;font-family:var(--f)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+img{display:block;max-width:none}
+svg{flex:none}
+
+/* ---------- palco ---------- */
+#stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;background:var(--surface)}
+.scr{position:absolute;inset:0;z-index:2;opacity:0;visibility:hidden;transition:opacity var(--t-screen) var(--io),visibility 0s linear var(--t-screen)}
+.scr.on{opacity:1;visibility:visible;transition:opacity var(--t-screen) var(--io)}
+/* tela saindo: continua visivel durante o fade, mas sem receber toques (senao um botao invisivel dela,
+   como o Proximo capitulo, captura o clique destinado a tela que esta entrando, ex.: Masterplan) */
+.scr:not(.on),.scr:not(.on) *{pointer-events:none!important}
+
+/* ---------- tipografia ---------- */
+.eb{font:500 var(--fs-eyebrow)/1 var(--f);letter-spacing:var(--tr-eyebrow);text-transform:uppercase;color:var(--text-2)}
+.eb.c{color:var(--accent)}
+.label{font:500 var(--fs-micro)/1 var(--f);letter-spacing:var(--tr-label);text-transform:uppercase;font-variant-numeric:tabular-nums}
+.display{font:300 var(--fs-display)/var(--lh-solid) var(--f);letter-spacing:var(--tr-display);text-wrap:balance}
+.h1{font:300 var(--fs-h1)/var(--lh-solid) var(--f);letter-spacing:var(--tr-display);text-wrap:balance}
+.h2{font:300 var(--fs-h2)/var(--lh-heading) var(--f);letter-spacing:var(--tr-heading);text-wrap:balance}
+.lead{font:300 var(--fs-lead)/var(--lh-body) var(--f);color:var(--text-2);max-width:30ch;text-wrap:pretty}
+.small{font:400 var(--fs-caption)/var(--lh-body) var(--f);color:var(--text-3)}
+.eb + .h1,.eb + .h2,.eb + .display{margin-top:var(--s-5)}
+.h1 + .lead,.h2 + .lead{margin-top:var(--s-6)}
+
+/* ---------- vidro: receita unica para tudo que flutua sobre imagem ---------- */
+.btn.o,.ico,.dock,.pin .lb,.ghint,.seg,.legend{background:var(--glass);border:1px solid var(--border-strong);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur))}
+
+/* ---------- botoes: 1 componente, 3 tamanhos, 2 variantes ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-3);height:var(--ctl-md);padding:0 var(--pad-md);border-radius:var(--r-pill);font:400 var(--fs-ui)/1 var(--f);white-space:nowrap;transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
+.btn:active,.ico:active,.chip:active{transform:scale(.97)}
+.btn.sm{height:var(--ctl-sm);padding:0 var(--pad-sm);font-size:var(--fs-body)}
+.btn.lg{height:var(--ctl-lg);padding:0 var(--pad-lg)}
+.btn.p{background:var(--sand);color:var(--text-inverse)}
+.btn.o{color:var(--text)}
+.btn svg{width:calc(var(--icon) - 2px);height:calc(var(--icon) - 2px)}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
+
+.ico{width:var(--ctl-md);height:var(--ctl-md);border-radius:50%;display:grid;place-items:center;color:var(--text);transition:transform var(--t-fast) var(--ease)}
+.ico svg{width:var(--icon);height:var(--icon)}
+
+.chip{display:inline-flex;align-items:center;height:var(--ctl-sm);padding:0 var(--pad-sm);border-radius:var(--r-pill);border:1px solid var(--border-strong);font:400 var(--fs-body)/1 var(--f);color:var(--text-2);transition:all var(--t-fast) var(--ease)}
+.chip.on,.chip[aria-pressed="true"]{background:var(--sand);color:var(--text-inverse);border-color:var(--sand)}
+
+.seg{display:inline-flex;padding:var(--s-1);border-radius:var(--r-pill)}
+.seg button{height:calc(var(--ctl-sm) - 2px);padding:0 var(--pad-sm);border-radius:var(--r-pill);font:400 var(--fs-body)/1 var(--f);color:var(--text-2);transition:all var(--t-fast) var(--ease)}
+.seg button.on{background:var(--sand);color:var(--text-inverse)}
+.seg button[disabled]{opacity:.35;pointer-events:none}
+
+.logo{position:absolute;left:var(--gutter);top:calc(var(--edge-top) + 4px);height:34px;width:auto;z-index:6}
+.topr{position:absolute;right:var(--gutter);top:var(--edge-top);display:flex;gap:var(--s-3);align-items:center;z-index:6}
+
+.dot{position:relative;width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}
+.dot::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid currentColor;animation:ping 2.4s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+
+.status{display:inline-flex;align-items:center;gap:var(--s-2);margin-top:var(--s-3);color:var(--text-2)}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tag)}
+.status.final::before{background:var(--ok)}
+
+.steps{display:flex;gap:6px;align-items:center}
+.steps i{display:block;width:34px;height:3px;border-radius:2px;background:var(--track);transition:all var(--t-base) var(--ease)}
+.steps i.done{background:var(--accent)}
+.steps i.on{background:var(--sand);width:52px}
+.stepl{color:var(--text-2);margin-right:var(--s-3)}
+
+canvas.topo{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+
+/* =====================================================================
+   TELAS
+   ===================================================================== */
+
+/* ---------- 0 MUNDO (perspectiva + camera) ---------- */
+#world{position:absolute;inset:0;overflow:hidden;background:var(--bg);z-index:0;touch-action:none}
+#cam{position:absolute;left:0;top:0;width:1937.5px;height:1080px;transform-origin:0 0;will-change:transform}
+#cam img,#cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill} /* mapa: video em loop (voo-lazer-b_loop.mp4, mesmo enquadramento da voo-lazer-b) */
+/* sequencia de frames: acima das telas (.scr z2) e abaixo do titulo (#card z5), para nada da interface passar por cima */
+#seq{position:absolute;inset:0;z-index:3;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity .5s var(--io)}
+#seq.on{opacity:1}
+#seq.slow{transition-duration:1.2s}
+#ch.snap .hero,#ch.snap .shade,#ch.snap .hero img{transition:none!important}
+#world .vig{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--scrim-2) 0%,transparent 22%,transparent 70%,var(--scrim-3) 100%);transition:opacity 1.6s var(--io)}
+body.introvig #world .vig{opacity:0}
+.pins{position:absolute;inset:0;transition:opacity var(--t-slow) var(--io)}
+body.flying .pins,body:not(.atmp) .pins{opacity:0;pointer-events:none}
+
+#card{position:absolute;left:var(--gutter);right:var(--gutter);top:50%;transform:translateY(-50%);text-align:center;z-index:5;pointer-events:none;opacity:0;transition:opacity 1.6s var(--io)}
+#card.on{opacity:1}
+#card .eb{text-shadow:var(--text-shadow)}
+#card .display{margin-top:var(--s-5);text-shadow:var(--text-shadow);transform:translateY(14px);transition:transform 3s var(--ease)}
+#card.on .display{transform:none}
+
+/* ---------- 1 ESPERA ---------- */
+#attract{z-index:4}
+#attract .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;animation:kb 26s var(--io) infinite alternate}
+#attract video.bg{animation:none} /* tela inicial em video (TOR_04_Clube_Social_loop.mp4, 08/12/2026): o proprio video ja tem movimento */
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
+#attract .veil{position:absolute;inset:0;background:linear-gradient(180deg,var(--scrim-2) 0%,transparent 26%,transparent 46%,var(--scrim-3) 100%)}
+#attract .logo{height:44px}
+#attract .copy{position:absolute;left:var(--gutter);right:var(--gutter);bottom:calc(var(--edge-bottom) + 28px);display:flex;align-items:flex-end;justify-content:space-between;gap:80px}
+#attract .display{max-width:12ch}
+#attract .tag{margin-top:var(--s-6);max-width:44ch;line-height:1.8}
+#attract .ctas{display:flex;flex-direction:column;align-items:stretch;gap:var(--s-4);min-width:340px}
+
+/* ---------- 2 MASTERPLAN ---------- */
+#mp{background:transparent;pointer-events:none}
+#mp .head,#mp .dock,#mp .peek.on{pointer-events:auto}
+#mp .head{position:absolute;left:var(--gutter);bottom:150px;z-index:4}
+#mp .head .h2{text-shadow:var(--text-shadow)}
+#mp .head,.dock{transition:opacity var(--t-slow) var(--io)}
+body.flying #mp .head,body.flying .dock{opacity:0;pointer-events:none}
+
+.dock{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);display:flex;align-items:center;gap:var(--s-1);padding:6px;border-radius:var(--r-pill);background:var(--glass-strong);border-color:var(--border);white-space:nowrap;z-index:4}
+.dock button{height:var(--ctl-sm);padding:0 var(--pad-sm);border-radius:var(--r-pill);display:flex;align-items:center;gap:var(--s-2);font:400 var(--fs-body)/1 var(--f);color:var(--text-2);transition:all var(--t-fast) var(--ease)}
+.dock button i{font:500 var(--fs-micro)/1 var(--f);font-style:normal;letter-spacing:.1em;color:var(--accent);font-variant-numeric:tabular-nums}
+.dock button.on{background:var(--sand);color:var(--text-inverse)}
+.dock button.on i{color:var(--accent-2)}
+.dock button.seen::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.dock .sep{width:1px;height:30px;background:var(--border);margin:0 var(--s-2);flex:none}
+
+
+/* pontos do mapa (V2.1): capsula de vidro + haste + ponto no chao.
+   Entrada em cascata ao abrir o masterplan; hover levanta; ativo vira areia.
+   Pulso so no ponto em hover/ativo (animacao continua so onde ha atencao). */
+.pin{position:absolute;width:0;height:0;z-index:2;--d:calc(var(--i,0) * 70ms)}
+.pin .w{position:absolute;left:0;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.pin .lb{pointer-events:auto;position:relative;display:flex;align-items:center;gap:var(--s-2);height:var(--pin-h);padding:0 var(--s-4) 0 calc((var(--pin-h) - var(--pin-num)) / 2);border-radius:var(--r-pill);background:var(--glass-strong);border-color:rgba(var(--sand-rgb),.35);font:400 var(--pin-fs)/1 var(--f);color:var(--text);white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.28);transition:transform var(--t-fast) var(--ease),background var(--t-fast) var(--ease),color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease),height var(--t-base) var(--ease)}
+.pin .lb i{font:500 calc(var(--pin-fs) * .72)/1 var(--f);font-style:normal;letter-spacing:.02em;width:var(--pin-num);height:var(--pin-num);border-radius:50%;display:grid;place-items:center;background:var(--sand);color:var(--text-inverse);font-variant-numeric:tabular-nums;transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
+.pin .lb .go{width:0;height:16px;opacity:0;margin-left:calc(var(--s-1) * -1);stroke:currentColor;fill:none;stroke-width:2;transition:width var(--t-fast) var(--ease),opacity var(--t-fast) var(--ease),margin var(--t-fast) var(--ease)}
+.pin .st{width:2px;height:var(--h,40px);border-radius:2px;background:linear-gradient(180deg,var(--sand),rgba(var(--sand-rgb),.15));transform-origin:50% 100%}
+.pin .pt{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--sand);box-shadow:0 0 0 4px rgba(var(--sand-rgb),.25),0 0 18px rgba(var(--sand-rgb),.6)}
+.pin .pt::before,.pin .pt::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid var(--sand);opacity:0}
+@media (hover:hover){
+  .pin:hover .lb{transform:translateY(-4px);border-color:var(--sand);box-shadow:0 16px 40px rgba(0,0,0,.38)}
+  .pin:hover .lb .go{width:16px;opacity:1;margin-left:0}
+  .pin:hover .pt::before,.pin:hover .pt::after{animation:ripple 2.2s var(--ease) infinite}
+  .pin:hover .pt::after{animation-delay:1.1s}
+}
+.pin:active .lb{transform:translateY(-1px) scale(.97)}
+.pin.on .pt::before,.pin.on .pt::after{animation:ripple 2.2s var(--ease) infinite}
+.pin.on .pt::after{animation-delay:1.1s}
+@keyframes ripple{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+.pin.on .lb{background:var(--sand);color:var(--text-inverse);border-color:var(--sand)}
+.pin.on .lb i{background:var(--surface);color:var(--sand)}
+.pin.on .lb .go{width:16px;opacity:1;margin-left:0}
+/* entrada em cascata (.in reaplicada a cada abertura do masterplan) */
+.pins.in .pt{animation:pinPt .5s var(--ease) backwards;animation-delay:var(--d)}
+.pins.in .st{animation:pinSt .55s var(--ease) backwards;animation-delay:calc(var(--d) + 120ms)}
+.pins.in .lb{animation:pinLb .6s var(--ease) backwards;animation-delay:calc(var(--d) + 260ms)}
+@keyframes pinPt{from{transform:scale(0);opacity:0}}
+@keyframes pinSt{from{transform:scaleY(0)}}
+@keyframes pinLb{from{transform:translateY(10px) scale(.94);opacity:0}}
+
+/* previa do ponto (V2.3): cartao compacto AO LADO do ponto, flutuando de leve.
+   Abre do lado com mais espaco, nunca cobre o ponto, o menu ou o dock. */
+.peek{position:absolute;z-index:5;width:var(--peek-w);background:var(--surface-2);border:1px solid var(--border-strong);border-radius:var(--r-md);box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateX(var(--from,-8px)) scale(.97);transform-origin:var(--origin,left) var(--tail-y,50%);transition:opacity var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
+.peek.side-l{--from:8px;--origin:right}
+.peek.on{opacity:1;transform:none;pointer-events:auto;animation:peekFloat 4.5s ease-in-out .4s infinite}
+/* flutuacao suave: usa a propriedade translate (separada do transform da entrada) */
+@keyframes peekFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.peek img{width:100%;height:var(--peek-img);object-fit:cover;border-radius:calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0 0}
+.peek .x{position:absolute;top:var(--s-2);right:var(--s-2);width:calc(var(--ctl-sm) * .75);height:calc(var(--ctl-sm) * .75);z-index:1}
+.peek .x svg{width:calc(var(--icon) * .8);height:calc(var(--icon) * .8)}
+.peek .in{padding:var(--s-4)}
+.peek .eb{font-size:var(--fs-micro)}
+.peek .t{font:300 var(--fs-h4)/1.05 var(--f);letter-spacing:var(--tr-heading);margin-top:var(--s-2)}
+.peek p{font:300 var(--fs-caption)/var(--lh-body) var(--f);color:var(--text-2);margin-top:var(--s-2)}
+.peek .row{display:flex;margin-top:var(--s-4)}
+.peek .row .btn{flex:1;height:var(--ctl-sm);font-size:var(--fs-body)}
+
+/* ---------- 3 CAPITULO ---------- */
+#ch{background:transparent}
+#ch .hero{position:absolute;inset:0;overflow:hidden;transition:opacity var(--t-scene) var(--io)}
+#ch .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06) translateX(var(--dx,0%));transition:opacity var(--t-scene) var(--io),transform 2.8s var(--io)}
+#ch .hero img.on{opacity:1;transform:scale(1) translateX(0);transition:opacity var(--t-scene) var(--io),transform 12s var(--ease)}
+#ch .hero img.out{opacity:0;transform:scale(1.02) translateX(calc(var(--dx,0%) * -.6));transition:opacity var(--t-scene) var(--io),transform 2.8s var(--io)}
+#ch .hero.land img.on{animation:land 6s var(--ease) both}
+/* video em loop no lugar da imagem (Portico, 08/12/2026) */
+#ch .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity var(--t-scene) var(--io)}
+#ch .hero video.on{opacity:1}
+#ch.snap .hero video{transition:none!important}
+#ch.planon .hero video{opacity:0!important}
+@keyframes land{from{transform:scale(1.14)}to{transform:scale(1)}}
+#ch .shade{position:absolute;inset:0;pointer-events:auto;background:linear-gradient(90deg,var(--scrim-3) 0%,var(--scrim-2) 30%,transparent 56%),linear-gradient(0deg,var(--scrim-3) 0%,transparent 34%),linear-gradient(180deg,var(--scrim-2) 0%,transparent 18%);transition:opacity var(--t-scene) var(--io)}
+
+/* voo: some tudo; ao pousar, a interface volta depois do render */
+#ch .txt,#ch .strip,#ch .capt,#ch .topr,#ch .logo,#ch .mini{transition:opacity var(--t-base) var(--io)}
+#ch:not(.fly) .txt,#ch:not(.fly) .strip,#ch:not(.fly) .capt,#ch:not(.fly) .topr,#ch:not(.fly) .logo,#ch:not(.fly) .mini{transition:opacity var(--t-screen) var(--io) 2s}
+#ch.fly .hero,#ch.fly .shade{opacity:0}
+#ch.fly .txt,#ch.fly .strip,#ch.fly .capt,#ch.fly .topr,#ch.fly .logo,#ch.fly .mini{opacity:0;pointer-events:none}
+
+/* ---------- tela de ponto (POI): grid padrao para todos os pontos ----------
+   Coluna de texto ancorada por baixo: titulos de 1 ou 2 linhas crescem para cima e
+   a ficha termina sempre na mesma altura, logo acima do rodape de midia. */
+#ch{--thumb-w:200px;--thumb-h:116px;
+  --foot-h:calc(var(--ctl-sm) + 8px + var(--s-4) + var(--thumb-h) + var(--s-3) + 20px)}
+#ch .txt{position:absolute;left:var(--gutter);bottom:calc(var(--edge-bottom) + var(--foot-h) + var(--s-8));width:760px}
+#ch .txt .lead{margin-top:var(--s-5);max-width:34ch}
+/* ficha do programa: duas colunas com linhas finas, igual em todos os pontos */
+#ch .ficha{margin-top:var(--s-7);max-width:640px}
+#ch .ficha .label{display:block;color:var(--text-3)}
+#ch .ficha ul{list-style:none;margin:var(--s-3) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-6)}
+#ch .ficha li{display:flex;align-items:center;gap:var(--s-3);min-height:var(--ctl-sm);padding:var(--s-2) 0;border-top:1px solid var(--border);font:400 var(--fs-body)/1.25 var(--f);color:var(--text-2)}
+#ch .ficha li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+#ch.noprog .ficha{display:none}
+/* abas de subtopico (Sport Club | Wellness Club): no fim do texto, que e ancorado por baixo, para ficarem no mesmo lugar nas duas abas */
+#ch #chsub{margin-top:var(--s-5)}
+#ch:not(.hassub) #chsub{display:none}
+#ch #chsub button{cursor:pointer}
+#ch .topr{right:calc(var(--gutter) + var(--rail-w) + var(--s-5) + 400px + var(--s-6));top:calc(var(--edge-top) + 28px)}
+
+/* rodape: a esquerda a midia (Imagens/Planta em cima, miniaturas embaixo); a direita legenda e acoes */
+#ch .strip{position:absolute;left:var(--gutter);right:var(--gutter);bottom:var(--edge-bottom);display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s-8)}
+#ch .media{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-4);min-width:0}
+#ch.noplan .seg button[data-v="plan"]{display:none} /* sem planta: o seletor fica, so com Imagens, como no Portico */
+body:not(.fluid) #ch .txt .h1{white-space:nowrap} /* nome do ponto sempre em uma linha */
+#ch .acts{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:var(--s-5)}
+.thumbs{display:flex;gap:var(--s-3);align-items:flex-end}
+.thumbs button{position:relative;width:var(--thumb-w,200px);transition:transform var(--t-fast) var(--ease)}
+.thumbs button img{width:100%;height:var(--thumb-h,116px);object-fit:cover;border-radius:var(--r-sm);opacity:.72;transition:opacity var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease)}
+.thumbs button span{display:block;margin-top:var(--s-3);font:400 var(--fs-caption)/1.2 var(--f);color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thumbs button.on img{opacity:1;box-shadow:0 0 0 2px var(--sand)}
+.thumbs button.on span{color:var(--text)}
+.thumbs button:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:var(--r-sm)}
+/* imagem em producao: um ponto discreto na miniatura; o texto completo fica na legenda */
+.thumbs button em{position:absolute;left:var(--s-3);top:var(--s-3);width:10px;height:10px;border-radius:50%;background:var(--tag);box-shadow:0 0 0 3px rgba(var(--deep-rgb),.55)}
+
+.nextb{display:flex;align-items:center;gap:var(--s-3)}
+/* tela cheia: mesma altura do botao Proximo, encaixado nos limites de cima e de baixo */
+#fullb{width:var(--ctl-lg);height:var(--ctl-lg)}
+#fullb svg{width:calc(var(--icon) + 4px);height:calc(var(--icon) + 4px)}
+.nextb .btn.p small,#lnext small{font:500 var(--fs-micro)/1 var(--f);letter-spacing:var(--tr-label);text-transform:uppercase;opacity:.65;margin-right:var(--s-1)}
+
+.capt{text-align:right}
+.capt b{display:block;font:300 var(--fs-h4)/1.1 var(--f);letter-spacing:-.01em}
+
+/* minimapa "voce esta aqui" */
+.mini{position:absolute;right:calc(var(--gutter) + var(--rail-w) + var(--s-5));top:var(--edge-top);width:400px;z-index:6;border-radius:var(--r-md);overflow:hidden;border-color:var(--border);box-shadow:var(--shadow)}
+.mini .mm{position:relative;display:block;height:123px;overflow:hidden}
+.mini .mm img{position:absolute;left:-476.2px;top:-143.3px;width:952.4px;height:530.9px;max-width:none;filter:saturate(.75) brightness(.92)}
+.mini .mm::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--deep-rgb),.15),var(--scrim-1))}
+.md{position:absolute;width:0;height:0;z-index:2}
+.md::before{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:rgba(242,238,227,.75);box-shadow:0 0 0 2px var(--scrim-2)}
+.md.on::before{left:-7px;top:-7px;width:14px;height:14px;background:var(--sand);box-shadow:0 0 0 3px var(--surface)}
+.md.on::after{content:"";position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--sand);animation:ping 2.6s var(--ease) infinite}
+.mini .ml{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);padding:var(--s-3) var(--s-4);border-top:1px solid var(--border)}
+.mini .ml small{display:block;color:var(--text-3)}
+.mini .ml b{display:block;font:400 var(--fs-body)/1 var(--f);color:var(--text);margin-top:var(--s-2)}
+.mini .mapa{display:flex;align-items:center;gap:var(--s-2);height:44px;padding:0 var(--s-4);border-radius:var(--r-pill);border:1px solid var(--border-strong);font:400 var(--fs-caption)/1 var(--f);color:var(--text-2)}
+.mini .mapa svg{width:18px;height:18px}
+#ch.planon .mini{opacity:0;pointer-events:none}
+
+
+/* planta */
+#ch .plan{position:absolute;inset:0;background:var(--surface-light);opacity:0;pointer-events:none;transition:opacity var(--t-base) var(--io)}
+#ch.planon .plan{opacity:1;pointer-events:auto}
+#ch .plan img{position:absolute;left:760px;top:60px;width:1100px;height:960px;object-fit:contain}
+#ch.planon .shade{background:linear-gradient(90deg,var(--surface) 0%,var(--surface) 36%,transparent 36.1%)}
+#ch.planon .hero img{opacity:0!important}
+#ch.planon .steps,#ch.planon .stepl,#ch.planon .strip .thumbs,#ch.planon .capt{opacity:0;pointer-events:none}
+#ch .plan .pl{position:absolute;right:var(--gutter);bottom:var(--edge-bottom);color:var(--text-inverse)}
+
+/* galeria em tela cheia */
+.gal{position:absolute;inset:0;z-index:5;background:var(--bg);opacity:0;pointer-events:none;transition:opacity 1.1s var(--io);touch-action:none}
+.gal.on{opacity:1;pointer-events:auto}
+.track{position:absolute;left:0;top:0;height:100%;display:flex;will-change:transform}
+.track img{flex:0 0 var(--vw,1920px);width:var(--vw,1920px);height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.track.anim{transition:transform 1.1s var(--ease)}
+.gshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,var(--scrim-3) 0%,transparent 26%),linear-gradient(180deg,var(--scrim-2) 0%,transparent 18%)}
+.gx{position:absolute;left:var(--gutter);top:var(--edge-top)}
+.gbar{position:absolute;left:var(--gutter);right:var(--gutter);bottom:var(--edge-bottom);display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s-5)}
+.gbar b{display:block;font:300 var(--fs-h3)/1 var(--f);letter-spacing:var(--tr-heading)}
+.gdots{display:flex;gap:var(--s-2);position:absolute;left:50%;bottom:14px;transform:translateX(-50%)}
+.gdots i{width:8px;height:8px;border-radius:50%;background:var(--track);transition:all var(--t-base) var(--ease)}
+.gdots i.on{width:34px;border-radius:4px;background:var(--sand)}
+.gcount{font:300 var(--fs-h4)/1 var(--f);color:var(--text-2);font-variant-numeric:tabular-nums}
+.gx,.gbar,.gshade{transition:opacity .8s var(--io)}
+.gal.calm .gx,.gal.calm .gbar{opacity:0}
+.gal.calm .gshade{opacity:.25}
+.ghint{white-space:nowrap;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:var(--s-4);height:var(--ctl-lg);padding:0 var(--pad-md);border-radius:var(--r-pill);font:400 var(--fs-ui)/1 var(--f);color:var(--text);opacity:0;pointer-events:none;transition:opacity .8s var(--io)}
+.ghint.on{opacity:1}
+.ghint .hand{width:12px;height:12px;border-radius:50%;background:var(--sand);animation:swipe 1.8s var(--io) infinite}
+@keyframes swipe{0%{transform:translateX(18px);opacity:0}25%{opacity:1}100%{transform:translateX(-22px);opacity:0}}
+#ch.galon .mini{opacity:.92}
+#ch.galon .topr{opacity:0!important;pointer-events:none;transition-delay:0s!important}
+/* galeria: o logo fica visivel (z-index acima da galeria) e o 'Voltar a ...' sai; quem fecha a galeria e o Voltar do menu (08/12/2026) */
+.gal .gx{display:none}
+
+/* ---------- 4 LOTES: estilos em lotes.css ---------- */
+
+/* ---------- 5 REGIAO: estilos em regiao.css ----------*/
+@keyframes dash{to{stroke-dashoffset:-22}}
+@keyframes rpIn{from{opacity:0;translate:0 8px}}
+
+/* ---------- 6 SOBRE (V2.6) ----------
+   Assinatura visual: as duas marcas sao duas linhas (como rio e mar do manifesto)
+   que se encontram e seguem como uma so. Desenha ao entrar na tela. */
+#sobre{background:var(--surface)}
+#sobre .wrap{position:absolute;left:var(--gutter);right:calc(var(--gutter) + var(--rail-w) + var(--s-6));top:calc(var(--edge-top) + var(--rail-h) + var(--s-5));bottom:var(--edge-bottom);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s-9);align-items:center}
+#sobre .sig .h2{margin-top:var(--s-6)}
+#sobre .sig .lead{margin-top:var(--s-5)}
+
+.conf{position:relative;width:min(600px,100%);aspect-ratio:600 / 220;margin-top:var(--s-6)}
+.conf img{position:absolute;left:0;width:auto;transform:translateY(-50%);transition:opacity .8s var(--ease) .3s,translate .8s var(--ease) .3s}
+.conf .l-rd{top:22.7%;height:20%}
+.conf .l-bq{top:77.3%;height:16.96%} /* logo Bloque novo (horizontal): mesma largura do R DIMER */
+.conf svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.conf path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1}
+.conf .f1{stroke:var(--text-3);stroke-width:1.5}
+.conf .f2{stroke:var(--accent);stroke-width:1.5}
+.conf .f3{stroke:var(--sand);stroke-width:2.5}
+.conf .fd{position:absolute;left:calc(586 / 600 * 100%);top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--sand);box-shadow:0 0 16px rgba(var(--sand-rgb),.6);opacity:0;transform:scale(.4);transition:opacity .5s var(--ease) 2.5s,transform .5s var(--ease) 2.5s}
+.conf .fd::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid var(--sand);opacity:0}
+#sobre.on .conf .f1,#sobre.on .conf .f2{stroke-dashoffset:0;transition:stroke-dashoffset 1.4s var(--io) .7s}
+#sobre.on .conf .f3{stroke-dashoffset:0;transition:stroke-dashoffset .9s var(--ease) 1.9s}
+#sobre.on .conf .fd{opacity:1;transform:none}
+#sobre.on .conf .fd::after{animation:ripple 2.6s var(--ease) 3s infinite}
+#sobre:not(.on) .conf img{opacity:0;translate:-10px 0}
+
+.manif{position:relative;padding-left:var(--s-7);border-left:1px solid var(--border);font:300 var(--fs-h4)/1.45 var(--f);color:var(--text-2);text-wrap:pretty}
+.manif p{margin-bottom:var(--s-6);transition:opacity .9s var(--ease),translate .9s var(--ease)}
+.manif p:last-child{margin-bottom:0}
+.manif p:first-child{font-size:var(--fs-h3);line-height:1.15;letter-spacing:var(--tr-heading);color:var(--text)}
+.manif p:last-child{color:var(--text)}
+#sobre:not(.on) .manif p{opacity:0;translate:0 14px}
+#sobre.on .manif p:nth-child(1){transition-delay:.9s}
+#sobre.on .manif p:nth-child(2){transition-delay:1.15s}
+#sobre.on .manif p:nth-child(3){transition-delay:1.4s}
+#sobre.on .manif p:nth-child(4){transition-delay:1.65s}
+
+/* ---------- 7 FIM (tela clara) ---------- */
+#fim{background:var(--sand);color:var(--text-inverse)}
+#fim .eb{color:var(--accent-2)}
+/* fim: coluna principal (mensagem > resumo > acoes) e cartao do QR, alinhados ao mesmo topo */
+#fim .wrap{position:absolute;left:var(--gutter);right:var(--gutter);top:calc(var(--edge-top) + var(--rail-h) + var(--s-6));bottom:var(--edge-bottom);display:grid;grid-template-columns:minmax(0,1fr) 480px;column-gap:var(--s-9);align-items:start}
+#fim .fimmain{display:flex;flex-direction:column;height:100%;max-width:900px}
+#fim .h1{max-width:11ch}
+#fim .lead{color:var(--text-inverse);opacity:.8;max-width:36ch}
+/* resumo da visita: mesma linguagem da ficha dos pontos (duas colunas, linhas finas) */
+.resumo{margin-top:var(--s-8)}
+.rhead{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:var(--s-3);color:rgba(20,40,64,.62)}
+.resumo ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-7)}
+.resumo li{display:flex;align-items:center;gap:var(--s-4);min-height:var(--ctl-md);border-top:1px solid rgba(20,40,64,.18);font:400 var(--fs-body)/1.2 var(--f);color:var(--text-inverse)}
+.resumo li i{font:500 var(--fs-micro)/1 var(--f);font-style:normal;letter-spacing:var(--tr-label);color:var(--accent-2);width:22px}
+.resumo li span{flex:1}
+.resumo li em{font:500 var(--fs-micro)/1 var(--f);font-style:normal;letter-spacing:var(--tr-label);text-transform:uppercase;color:rgba(20,40,64,.5);display:inline-flex;align-items:center;gap:var(--s-2)}
+.resumo li.y em{color:var(--text-inverse)}
+.resumo li.y em::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--surface)}
+.resumo li:not(.y) span,.resumo li:not(.y) i{opacity:.45}
+.vlots{margin-top:0;padding-top:var(--s-4);border-top:1px solid rgba(20,40,64,.18);font:400 var(--fs-caption)/1.4 var(--f);color:rgba(20,40,64,.7)}
+.vlots b{font-weight:500;color:var(--text-inverse)}
+#fim .acts{margin-top:auto;display:flex;gap:var(--s-3)}
+/* cartao do QR */
+.qr{background:var(--surface-light);border-radius:var(--r-lg);padding:var(--s-7) var(--s-7) var(--s-6);display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 24px 60px rgba(20,40,64,.12)}
+.qr canvas{width:280px;height:280px;image-rendering:pixelated}
+.qr b{font:300 var(--fs-h4)/1.15 var(--f);margin-top:var(--s-6);letter-spacing:-.01em}
+.qr p{font:400 var(--fs-caption)/var(--lh-body) var(--f);opacity:.75;margin-top:var(--s-3);max-width:30ch}
+.qr small{display:block;margin-top:var(--s-5);padding-top:var(--s-4);border-top:1px solid rgba(20,40,64,.14);width:100%;color:rgba(20,40,64,.5)}
+#fim .btn.p{background:var(--surface);color:var(--sand)}
+#fim .btn.o{border-color:rgba(20,40,64,.45);color:var(--text-inverse);background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+#fim :focus-visible{outline-color:var(--surface)}
+
+/* ---------- INATIVIDADE ---------- */
+#idle{position:absolute;inset:0;z-index:20;background:var(--scrim-3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 var(--gutter);opacity:0;pointer-events:none;transition:opacity var(--t-base)}
+#idle.on{opacity:1;pointer-events:auto}
+#idle .ring{position:relative;width:140px;height:140px;margin-top:var(--s-7)}
+#idle .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+#idle .ring b{position:absolute;inset:0;display:grid;place-items:center;font:300 var(--fs-h3)/1 var(--f);font-variant-numeric:tabular-nums}
+#idle .row{display:flex;gap:var(--s-3);margin-top:var(--s-7)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
+
+/* =====================================================================
+   MENU PADRAO (canto superior direito, todas as telas)
+   Inicio (o modo touch/desktop agora e pela tecla D, sem botao)
+   ===================================================================== */
+.rail{position:absolute;right:var(--gutter);top:var(--edge-top);z-index:15;display:flex;flex-direction:column;align-items:flex-end;gap:var(--s-2);transition:opacity var(--t-base) var(--io)}
+.rail-main{display:flex;flex-direction:column;gap:var(--s-2)}
+.rail .ico{position:relative;transition:transform var(--t-fast) var(--ease),background var(--t-fast) var(--ease),color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),width var(--t-base) var(--ease),height var(--t-base) var(--ease)}
+.rail .ico[aria-current="page"]{background:var(--sand);color:var(--text-inverse);border-color:var(--sand)}
+body[data-scr="attract"] .rail-main{display:none}
+body.flying .rail{opacity:0;pointer-events:none}
+@media (hover:hover){
+  .rail .ico::after{content:attr(data-tip);position:absolute;right:calc(100% + var(--s-2));top:50%;transform:translate(6px,-50%);padding:var(--s-2) var(--s-3);border-radius:var(--r-sm);background:var(--glass-strong);border:1px solid var(--border);font:400 var(--fs-caption)/1 var(--f);color:var(--text);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
+  .rail .ico:hover::after{opacity:1;transform:translate(0,-50%)}
+  .rail .ico:hover{border-color:var(--sand)}
+}
+.toast{white-space:nowrap;position:absolute;left:50%;top:var(--edge-top);z-index:16;transform:translate(-50%,-12px);display:flex;align-items:center;gap:var(--s-2);height:var(--ctl-sm);padding:0 var(--pad-md);border-radius:var(--r-pill);background:var(--glass-strong);border:1px solid var(--border-strong);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));font:400 var(--fs-body)/1 var(--f);color:var(--text);opacity:0;pointer-events:none;transition:opacity var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.mt-btn{margin-top:var(--s-6)}
+
+/* indicador de etapas do capitulo removido */
+#ch .stepl,#ch .steps{display:none}
+/* textos rapidos quando o capitulo chega pela sequencia de frames */
+#ch{--cd:2.6s}
+#ch.quick{--cd:.4s}
+#ch.quick:not(.fly) .txt,#ch.quick:not(.fly) .strip,#ch.quick:not(.fly) .capt,#ch.quick:not(.fly) .topr,#ch.quick:not(.fly) .logo,#ch.quick:not(.fly) .mini{transition:opacity .7s var(--io) .25s}
+/* entrada dos cards: miniaturas e itens do programa sobem em cascata */
+@keyframes cardIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+#ch.cards .thumbs button{animation:cardIn .8s var(--ease) backwards;animation-delay:calc(var(--k,0) * 90ms + var(--cd))}
+
+
+/* video de abertura (Comecar a visita): acima da tela de espera; termina na vista aerea igual ao mapa */
+#intro{position:absolute;inset:0;z-index:6;width:100%;height:100%;object-fit:cover;background:var(--deep,#0d1b2c);opacity:0;pointer-events:none;transition:opacity .6s var(--io)}
+#intro.on{opacity:1}
+/* voos em video (Portico, 09/12/2026): aparece na hora (o 1o quadro e a tela atual) e se dissolve no fim */
+video.voo{position:absolute;inset:0;z-index:6;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
+video.voo.on{opacity:1}
+video.voo.fade{transition:opacity 1.2s var(--io)}
+#ch.vooin .shade{opacity:0;transition:none} /* chegada pelo voo: o escurecido so entra (no tempo normal) depois que o voo se dissolveu no loop */
+/* botao Iniciar sobre o filme: mesmo estilo do Proximo, no mesmo lugar; leva direto ao Portico */
+.introbar{position:absolute;right:var(--gutter);bottom:var(--edge-bottom);z-index:7;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .6s var(--io),transform .6s var(--ease)}
+.introbar.on{opacity:1;pointer-events:auto;transform:none;transition-delay:.8s}
+
+/* ---------- janela "Voce esta em" ----------
+   Popup que sai do botao Mapa do menu, logo abaixo do Inicio: o minimapa ocupa o card inteiro,
+   com um degrade preto subindo da base para o texto e o botao Mapa ficarem legiveis.
+   Abre sozinho ao entrar em cada capitulo; o botao Mapa do menu fecha e reabre. */
+.mini{right:calc(var(--gutter) + var(--rail-w) + var(--s-6));top:var(--edge-top);height:175px;background:var(--deep);border:1px solid var(--navy);color:#fff;box-shadow:0 18px 48px rgba(var(--deep-rgb),.35);transform-origin:top right}
+.mini .mm{position:absolute;inset:0;height:auto;width:100%;border:0}
+.mini .mm img{filter:none}
+.mini .mm::after{display:block;z-index:3;background:linear-gradient(0deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.55) 34%,rgba(0,0,0,0) 68%)}
+.mini .mm:active{opacity:.9}
+.mini .ml{position:absolute;left:0;right:0;bottom:0;z-index:4;align-items:flex-end;padding:var(--s-4);border-top:0;pointer-events:none}
+.mini .ml small{font-size:11px;letter-spacing:.18em;color:rgba(255,255,255,.7)}
+.mini .ml b{font:400 28px/1 var(--f);letter-spacing:-.01em;color:#fff;margin-top:var(--s-2)}
+/* botao Mapa: preenchido e compacto */
+.mini .mapa{pointer-events:auto;height:36px;padding:0 14px;gap:6px;background:#fff;border:1px solid #fff;color:var(--navy);font:500 14px/1 var(--f);transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease)}
+.mini .mapa svg{width:16px;height:16px}
+.mini .mapa:hover,.mini .mapa:active{background:var(--navy);border-color:var(--navy);color:#fff}
+.mini .mapa:focus-visible,.mini .mm:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* marcadores do minimapa: icone de cada ponto; o ponto atual cresce, fica verde e pulsa */
+.mini .md::before{display:none}
+.mini .md b{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--navy);box-shadow:0 0 0 1.5px var(--navy),0 2px 6px rgba(0,0,0,.35)}
+.mini .md b svg{width:13px;height:13px}
+.mini .md.on{z-index:3}
+.mini .md.on b{left:-15px;top:-15px;width:30px;height:30px;background:#AA7550;color:var(--navy);box-shadow:0 0 0 2px #fff,0 3px 10px rgba(0,0,0,.4)}
+.mini .md.on b svg{width:17px;height:17px}
+.mini .md.on::after{left:-20px;top:-20px;width:40px;height:40px;border-color:#AA7550}
+/* fechado pelo usuario: recolhe em direcao ao botao Mapa */
+#ch .mini.off,#lotes .mini.off{opacity:0;transform:translateY(-8px) scale(.96);pointer-events:none}
+#ch .mini.mini.tog,#lotes .mini.mini.tog{transition:opacity .3s var(--ease),transform .3s var(--ease)}
+/* botao Mapa do menu: so no capitulo; fica branco enquanto o popup esta aberto */
+body:not([data-scr="ch"]) .rail-map{display:none} /* o botao do mapa so existe nos pontos com a janela (nao em Lotes) */
+.rail .rail-map[aria-expanded="true"]{background:#fff;color:var(--navy);border-color:var(--navy)}
+
+/* ---------- rota no minimapa (geometria de docs/mapa-rotas.svg) ----------
+   A malha inteira aparece apagada; cada ponto visitado libera e desenha o trecho seguinte. */
+.mini .rota{position:absolute;left:-476.2px;top:-143.3px;width:952.4px;height:530.9px;z-index:1;pointer-events:none;overflow:visible}
+.rota{--route-off:#d3d7da;--route-on:var(--navy)}
+.rota .rede{fill:none;stroke:var(--route-off);stroke-opacity:.9;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 1.5px rgba(13,27,44,.85))}
+.rota #rotas{filter:drop-shadow(0 0 1.5px rgba(13,27,44,.9))}
+.rota .leg{fill:none;stroke:var(--route-on);stroke-width:10;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0}
+.rota .leg.vis{opacity:1}
+.rota .leg.on{stroke-dashoffset:0;opacity:1}
+.rota .leg.anim{transition:stroke-dashoffset .9s var(--io)}
+@media (prefers-reduced-motion:reduce){.rota .leg.anim{transition:none}}
+
+/* troca pelo botao Proximo: a imagem anterior (fantasma) se dissolve na nova; textos e controles somem e voltam */
+#ghost{position:absolute;inset:0;pointer-events:none;opacity:0;overflow:hidden}
+#ghost img,#ghost video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#ghost.on{opacity:1;transition:none}
+#ch.swap .txt,#ch.swap .strip,#ch.swap .mini{opacity:0!important;transition:none!important}
+
+/* icones dos pontos no mapa grande (no lugar do numero) e no dock */
+.pin .lb i svg{width:62%;height:62%}
+.dock button i{display:grid;place-items:center}
+.dock button i svg{width:18px;height:18px}
+
+/* ---------- movimento (motion.js) ---------- */
+/* palavras dos titulos sobem de dentro de uma mascara */
+.mwrap{display:inline}
+.mw{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .12em;margin:0 -.04em -.12em}
+.mwi{display:inline-block;transform-origin:0 100%;will-change:transform}
+/* o bloco de texto do ponto nao faz mais fade: os itens entram pela coreografia */
+#ch.scr:not(.fly) .txt{transition:none}
+/* linha de luz da mare (troca de imagem pelo Proximo) */
+#tide{position:absolute;top:0;bottom:0;left:-12%;width:12%;pointer-events:none;opacity:0;mix-blend-mode:screen;
+  background:linear-gradient(90deg,transparent 0%,rgba(242,238,227,.18) 40%,rgba(242,238,227,.55) 50%,rgba(242,238,227,.18) 60%,transparent 100%);filter:blur(3px)}
+@media (prefers-reduced-motion:reduce){#tide{display:none}}
+
+/* ---------- dock do mapa no estilo do seletor da Regiao ----------
+   capsula marinho translucida com borda areia; botoes grandes em areia; o ativo fica preenchido */
+#mp .dock{gap:2px;padding:6px;border:1px solid rgba(218,214,197,.4);background:rgba(13,27,44,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:none}
+#mp .dock button{height:60px;padding:0 24px;gap:10px;border-radius:999px;font:400 19px/1 var(--f);color:var(--sand);transition:all .35s var(--ease)}
+#mp .dock button i{color:currentColor;opacity:.55;transition:opacity .35s var(--ease)}
+#mp .dock button.on{background:var(--sand);color:var(--navy)}
+#mp .dock button.on i{color:currentColor;opacity:1}
+#mp .dock button[data-go]::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.45} /* Regiao e Quem assina: o ponto do seletor da Regiao */
+#mp .dock button.seen::after{background:var(--caramel,#A38B6A)}
+@media (hover:hover){#mp .dock button:not(.on):hover{background:rgba(218,214,197,.08);color:var(--ivory,#F2EEE3)}#mp .dock button:hover i{opacity:1}}
+#mp .dock .sep{height:34px;background:rgba(218,214,197,.3);margin:0 6px}
+body.fluid #mp .dock button{height:48px;padding:0 16px;font-size:15px}
+
+/* Comecar a visita: primeiro item do dock, preenchido em branco para se destacar dos pontos */
+#mp .dock button.start{background:var(--ivory,#F2EEE3);color:var(--navy);font-weight:500}
+#mp .dock button.start::before{opacity:1}
+@media (hover:hover){#mp .dock button.start:hover{background:#fff;color:var(--navy)}}
+
+/* Quem assina: Proximo (Lotes) no mesmo lugar e tamanho do botao da Regiao */
+#sobre .gonext{position:absolute;right:72px;bottom:56px;z-index:4;height:84px;padding:0 36px 0 40px;font-size:22px}
+#sobre .gonext small{font:500 12px/1 var(--f);letter-spacing:.24em;text-transform:uppercase;opacity:.65;margin-right:4px}
+body.fluid #sobre .gonext{position:static;display:flex;margin:0 var(--gutter) calc(var(--edge-bottom) + 24px);height:60px;font-size:18px;justify-content:center}
+
+/* mapa aereo: dois botoes brancos soltos no canto inferior direito (sem a capsula do dock) */
+body:not(.fluid) #mp .dock{left:auto;right:var(--gutter);transform:none}
+#mp .dock{gap:12px;padding:0;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#mp .dock button.start{padding:0 32px}
+body.fluid #mp .dock{justify-content:flex-end}
+/* um acima do outro, mesma largura (a do maior) */
+#mp .dock{flex-direction:column;align-items:stretch}
+#mp .dock button.start{justify-content:center}
+body.fluid #mp .dock{left:auto;overflow:visible}
+
+/* mapa: pontos ocultos ate tocar em Master plan */
+body:not(.pinson) .pins{opacity:0;pointer-events:none}
+/* Master plan: o ponto acende quando os pontos do mapa estao visiveis */
+#mp .dock #mpb::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.3;transition:opacity .35s var(--ease)}
+#mp .dock #mpb[aria-pressed=true]::before{opacity:1}
+/* mapa: botoes sem o ponto */
+#mp .dock button.start::before,#mp .dock #mpb::before{content:none;display:none}
+/* mapa: os quatro atalhos maiores, empilhados no canto inferior direito */
+#mp .dock{gap:14px}
+#mp .dock button.start{height:76px;padding:0 44px;font-size:24px}
+body.fluid #mp .dock{gap:10px}
+body.fluid #mp .dock button.start{height:52px;padding:0 26px;font-size:17px}
+/* Voltar ao mapa (Regiao/Quem assina abertas pelo mapa): seta antes do texto */
+.gonext.tomap{gap:14px}
+/* aberta pelo mapa: o botao do canto ja e Voltar ao mapa, entao o de contorno sai para nao repetir */
+#reg.frommap .back,#sobre.frommap .mt-btn{display:none}
+/* padrao unico dos botoes brancos do canto inferior direito (mapa, Proximo dos pontos, Regiao, Quem assina, Lotes) */
+:root{--cta-h:80px;--cta-fs:22px;--cta-pad:40px;--cta-bg:var(--ivory,#F2EEE3)}
+body:not(.fluid) :is(#mp .dock button.start,#nextb,#reg .gonext,#sobre .gonext,#lotes #lnext){height:var(--cta-h);padding:0 var(--cta-pad);font-size:var(--cta-fs);font-weight:400}
+:is(#mp .dock button.start,#nextb,#reg .gonext,#sobre .gonext,#lotes #lnext){background:var(--cta-bg);color:var(--navy)}
+:is(#nextb,#reg .gonext,#sobre .gonext,#lotes #lnext) small{font:500 12px/1 var(--f);letter-spacing:.24em;text-transform:uppercase;opacity:.65;margin-right:4px}
+@media (hover:hover){:is(#nextb,#reg .gonext,#sobre .gonext,#lotes #lnext):hover{background:#fff;color:var(--navy)}}
+
+/* ---------- tela de ponto: miniaturas em cima, linha do tempo embaixo ---------- */
+#ch{--tl-h:80px}
+#ch .strip{flex-direction:column;align-items:stretch;justify-content:flex-end;gap:32px}
+#ch .tl,#reg .tl,#sobre .tl,#lotes .tl{display:flex;align-items:center;gap:32px}
+#ch .tl .btn,#reg .tl .btn,#sobre .tl .btn,#lotes .tl .btn{flex:none}
+:is(#ch,#reg,#sobre,#lotes) .tprev.off{visibility:hidden}
+:is(#ch,#reg,#sobre,#lotes) .tline{flex:1;display:flex;align-items:center;min-width:0}
+:is(#ch,#reg,#sobre,#lotes) .tline .ln{flex:1;height:0;border-top:1.5px dashed rgba(218,214,197,.45)}
+:is(#ch,#reg,#sobre,#lotes) .tline .ln.done{border-top:2px solid var(--sand)}
+:is(#ch,#reg,#sobre,#lotes) .tline .nd{flex:none;position:relative;width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(218,214,197,.7);background:transparent;padding:0;transition:transform .3s var(--ease),background .3s var(--ease)}
+:is(#ch,#reg,#sobre,#lotes) .tline .nd::after{content:"";position:absolute;inset:-14px} /* area de toque maior que o ponto */
+:is(#ch,#reg,#sobre,#lotes) .tline .nd.done{background:var(--sand);border-color:var(--sand)}
+:is(#ch,#reg,#sobre,#lotes) .tline .nd.on{background:var(--ivory,#F2EEE3);border-color:var(--ivory,#F2EEE3);transform:scale(1.35);box-shadow:0 0 0 6px rgba(242,238,227,.18)}
+:is(#ch,#reg,#sobre,#lotes) .tlc{flex:none;font:500 14px/1 var(--f);letter-spacing:.2em;color:var(--sand);opacity:.75;font-variant-numeric:tabular-nums;min-width:56px;text-align:center}
+body:not(.fluid) #ch{--foot-h:calc(var(--ctl-sm) + 8px + var(--s-4) + var(--thumb-h) + var(--s-3) + 20px + 32px + var(--tl-h))}
+body.fluid #ch .tl{gap:12px;flex-wrap:wrap}
+body.fluid #ch .tline{order:-1;flex:none;width:calc(100% - 16px);margin:4px 8px 8px}
+body.fluid #ch .tlc{display:none}
+body.fluid #ch .tl .btn{flex:1;height:52px;font-size:16px;padding:0 16px}
+/* Capitulo anterior e Proximo capitulo: mesmo padrao dos botoes brancos */
+body:not(.fluid) :is(#ch,#reg,#sobre,#lotes) .tprev,body:not(.fluid) #reg .tnext,body:not(.fluid) #sobre .tnext,body:not(.fluid) #lotes .tnext{height:var(--cta-h);padding:0 var(--cta-pad);font-size:var(--cta-fs);font-weight:400}
+:is(#ch,#reg,#sobre,#lotes) :is(.tprev,.tnext){background:var(--cta-bg);color:var(--navy)}
+@media (hover:hover){:is(#ch,#reg,#sobre,#lotes) :is(.tprev,.tnext):hover{background:#fff}}
+/* mini mapa sem legenda: sem o escurecido de baixo que servia ao texto */
+.mini .mm::after{display:none}
+/* mapa expandido: cresce do canto para o centro; os icones dos pontos mantem o tamanho */
+#ch .mini.mini.zoom{transition:transform .6s var(--ease),opacity .3s var(--io)!important;transform-origin:center;z-index:8}
+#ch .mini.big{border-radius:calc(var(--r-md) / var(--k,1))}
+#ch .mini .md{transform-origin:0 0;transition:transform .6s var(--ease)}
+#ch .mini.big .md{transform:scale(calc(2 / var(--k,1)))}
+#ch .mscrim{position:absolute;inset:0;z-index:7;background:rgba(8,16,28,.62);opacity:0;pointer-events:none;transition:opacity .5s var(--io)}
+#ch.mapx .mscrim{opacity:1;pointer-events:auto}
+.rail .rail-map[aria-expanded="false"]{background:var(--glass);color:var(--text);border-color:var(--border-strong)}
+/* botao Expandir dentro do card do mini mapa (canto inferior direito); no palco o botao do menu sai */
+#ch .mini #mxb{position:absolute;right:14px;bottom:14px;z-index:5;transform-origin:100% 100%;transition:transform .6s var(--ease),background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
+#ch .mini.big #mxb{transform:scale(calc(1.6 / var(--k,1)))}
+body:not(.fluid) .rail .rail-map{display:none}
+/* ponto atual no mini mapa: icone claro sobre o tom terroso */
+.mini .md.on b{color:#fff}
+/* troca de ponto: o mini mapa nao some, so o percurso anda */
+#ch.swap .mini.mini{opacity:1!important;transition:none!important}
+.mini .md b{transition:background .5s var(--ease),width .5s var(--ease),height .5s var(--ease),left .5s var(--ease),top .5s var(--ease),color .5s var(--ease)}
+/* percurso no tom terroso: mais grosso no mini mapa para ler sobre o verde; no mapa expandido volta ao traco normal */
+.mini .rota .leg{stroke-width:17}
+#ch .mini.big .rota .leg{stroke-width:9}
+/* mini mapa: pontos ja visitados ficam no tom do percurso */
+.mini .md.done b{background:#AA7550;color:#fff;box-shadow:0 0 0 1.5px #fff,0 2px 6px rgba(0,0,0,.35)}
+/* miniaturas em faixa com rolagem horizontal (dedo, arrasto ou setas); cabem ~5 por vez */
+#ch .thumbsw{position:relative;display:flex;align-items:center;gap:14px;max-width:100%}
+#ch .thumbs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x proximity;overscroll-behavior-x:contain;touch-action:pan-x;cursor:grab;padding:4px 2px 2px;max-width:calc(var(--thumb-w) * 5 + var(--s-3) * 4 + 4px)}
+#ch .thumbs::-webkit-scrollbar{display:none}
+#ch .thumbs button{flex:none;scroll-snap-align:start}
+#ch .thumbs:active{cursor:grabbing}
+#ch .tarr{display:none;flex:none;width:52px;height:52px;align-self:flex-start;margin-top:calc(var(--thumb-h) / 2 + 4px - 26px)}
+#ch .tarr svg{width:22px;height:22px}
+#ch .tarr:disabled{opacity:.3;pointer-events:none}
+#ch .thumbsw.over .tarr{display:grid;place-items:center}
+#ch.planon .thumbsw .tarr{opacity:0;pointer-events:none}
+body.fluid #ch .thumbsw .tarr{display:none}
+body.fluid #ch .thumbs{max-width:none}
+/* setas juntas a direita da faixa: as miniaturas seguem alinhadas ao texto */
+#ch .thumbs{order:1}#ch #thl{order:2;margin-left:6px}#ch #thr{order:3}
+#ch .thumbsw{gap:10px}
+/* mini mapa ilustrativo: so o botao Expandir/Recolher responde ao toque */
+#ch .mini .mm,#ch .mini .mm *{pointer-events:none;cursor:default}
+/* pop-up Sair da visita guiada: mesmo visual do aviso de inatividade */
+#quit{position:absolute;inset:0;z-index:20;background:var(--scrim-3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 var(--gutter);opacity:0;pointer-events:none;transition:opacity var(--t-base)}
+#quit.on{opacity:1;pointer-events:auto}
+#quit .lead{margin-top:var(--s-5);color:var(--sand);opacity:.85}
+#quit .row{display:flex;gap:var(--s-3);margin-top:var(--s-7)}
+body:not(.fluid) #quit .btn{height:var(--cta-h);padding:0 var(--cta-pad);font-size:var(--cta-fs)}
+#quit .btn.p{background:var(--cta-bg);color:var(--navy)}
+body.fluid #quit .row{flex-direction:column;align-self:stretch}
+/* telas de ponto sem o seletor Imagens/Planta: as miniaturas ficam logo acima da linha do tempo */
+#ch #chseg{display:none}
+body:not(.fluid) #ch{--foot-h:calc(var(--thumb-h) + var(--s-3) + 20px + 32px + var(--tl-h) + 8px)}
+/* troca de ponto: a linha do tempo (e o mini mapa) ficam na tela; so as miniaturas somem e voltam */
+#ch.swap .strip{opacity:1!important;transition:none!important}
+#ch.swap .strip .media{opacity:0}
+/* galeria: imagem final nao mostra selo (so as em producao mostram o aviso) */
+#gst{display:none}
+/* Quem assina: linha do tempo da visita embaixo, como nos pontos e na Regiao */
+#sobre .sobretl{position:absolute;left:72px;right:72px;bottom:56px;z-index:5}
+#sobre .tline .nd{box-sizing:border-box;cursor:pointer}
+#sobre .tl .btn{justify-content:center}
+#sobre.frommap .sobretl{display:none}
+#sobre:not(.frommap) .gonext{display:none}
+#sobre:not(.frommap) .mt-btn{display:none}
+body.fluid #sobre .sobretl{position:static;margin:0 var(--gutter) calc(var(--edge-bottom) + 24px);gap:12px;flex-wrap:wrap}
+body.fluid #sobre .sobretl .tline{order:-1;flex:none;width:calc(100% - 16px);margin:4px 8px 8px}
+body.fluid #sobre .sobretl .tlc{display:none}
+body.fluid #sobre .sobretl .btn{flex:1;height:48px;font-size:15px;padding:0 14px}
+/* mapa: Regiao e Quem assina so aparecem com o Master plan ligado (junto com os pontos) */
+/* Regiao e Quem assina: dock proprio, em linha, centralizado no pe da tela; aparece com o Master plan */
+#mp .dock.dock2{flex-direction:row;align-items:center}
+body:not(.fluid) #mp .dock.dock2{left:50%;right:auto;transform:translateX(-50%)}
+body.fluid #mp .dock.dock2{left:var(--gutter);right:var(--gutter);justify-content:center;bottom:calc(var(--edge-bottom) + 140px)}
+body:not(.pinson) #mp .dock2{display:none}
+/* Masterplan ligado: some o dock da direita (Visita guiada + Masterplan); Visita guiada sobe para o lado do Inicio */
+body.pinson #mp #dock{display:none}
+.rail-guided{position:absolute;right:calc(100% + var(--s-3));top:0;height:var(--ctl-md);padding:0 28px;background:var(--cta-bg);color:var(--navy);font-weight:500;display:none}
+body.pinson[data-scr="mp"] .rail-guided{display:inline-flex;animation:dockin .45s var(--ease) both}
+@media (hover:hover){.rail-guided:hover{background:#fff}}
+body.pinson #mp .dock2 button{animation:dockin .45s var(--ease) both}
+body.pinson #mp .dock2 button+button{animation-delay:.08s}
+@keyframes dockin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* fim da visita: cartao do QR reativado em 08/12/2026 (estava oculto com #fim .qr{display:none}) */
+
+/* ---------- escala dos botoes (palco) ----------
+   --bz = altura/espaco, --bf = texto. Touch: 50% do tamanho original. Desktop (tecla D): 40%, texto a 56%. */
+body{--bz:.4;--bf:.56}
+body.touch{--bz:.5;--bf:.7}
+body{--cta-h:calc(80px * var(--bz));--cta-fs:calc(22px * var(--bf));--cta-pad:calc(40px * var(--bz))}
+
+/* minimapa: azul mais claro no caminho e nos icones dos pontos (o marinho ficava escuro sobre a foto) */
+.mini{--mm-blue:#4A7AB5}
+.mini .rota{--route-on:var(--mm-blue)}
+.mini .md b{color:var(--mm-blue);box-shadow:0 0 0 1.5px var(--mm-blue),0 2px 6px rgba(0,0,0,.35)}
+/* ponto atual e visitados: sem preenchimento caramelo; branco com icone e contorno no azul claro */
+.mini .md.on b,.mini .md.done b{background:#fff;color:var(--mm-blue)}
+.mini .md.done b{box-shadow:0 0 0 1.5px var(--mm-blue),0 2px 6px rgba(0,0,0,.35)}
+.mini .md.on b{box-shadow:0 0 0 2.5px var(--mm-blue),0 3px 10px rgba(0,0,0,.4)}
+.mini .md.on::after{border-color:var(--mm-blue)}
+
+/* galeria: mini carrossel das miniaturas no pe, centralizado entre o nome e o contador, com os pontos logo abaixo */
+.gthumbs{position:absolute;left:50%;bottom:calc(var(--edge-bottom) + 30px);transform:translateX(-50%);z-index:2;display:flex;gap:10px;padding:6px;max-width:calc(100% - 2 * var(--gutter) - 560px);overflow-x:auto;scrollbar-width:none;border-radius:14px;background:rgba(13,27,44,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(218,214,197,.18);transition:opacity .8s var(--io)}
+.gthumbs::-webkit-scrollbar{display:none}
+.gthumbs[hidden]{display:none}
+.gthumbs button{flex:none;width:128px;height:72px;border-radius:8px;overflow:hidden;opacity:.55;transition:opacity var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease)}
+.gthumbs button img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.gthumbs button.on{opacity:1;box-shadow:inset 0 0 0 2px var(--sand)}
+@media (hover:hover){.gthumbs button:not(.on):hover{opacity:.85}}
+.gal.calm .gthumbs{opacity:0;pointer-events:none}
+body:not(.touch) .gthumbs button{width:104px;height:58px}
+body.fluid .gthumbs{display:none}
+
+/* Iniciar: largura minima acompanha a escala dos botoes */
+body:not(.fluid) #attract .ctas{min-width:170px}
+
+/* tags dos pontos na vista aerea: 30% menores (altura, circulo do icone, texto e espacos) */
+.pin .lb{height:calc(var(--pin-h) * .7);gap:calc(var(--s-2) * .7);padding:0 calc(var(--s-4) * .7) 0 calc((var(--pin-h) - var(--pin-num)) * .35);font-size:calc(var(--pin-fs) * .7)}
+.pin .lb i{width:calc(var(--pin-num) * .7);height:calc(var(--pin-num) * .7);font-size:calc(var(--pin-fs) * .5)}
+@media (hover:hover){.pin:hover .lb .go{width:11px}}
+.pin.on .lb .go{width:11px}
+.pin .lb .go{height:11px}
