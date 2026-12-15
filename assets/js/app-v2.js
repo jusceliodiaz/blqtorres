@@ -676,20 +676,50 @@ function fillLotes(i){const c=CH[i];fillMini(i);
 
 /* ---------- fim ---------- */
 function renderFim(){
-  /* resumo: os pontos na ordem da visita, marcando os visitados; lotes separados numa linha propria */
-  const main=CH.map((c,k)=>[c,k]).filter(([c])=>!c.sub); /* subtopicos contam dentro do ponto pai */
-  const n=main.filter(([,k])=>seen.has(k)).length;
-  $('#vcount').textContent=n+' de '+main.length+' pontos';
-  $('#vlist').innerHTML=main.map(([c,k])=>{const y=seen.has(k);
-    return '<li class="'+(y?'y':'')+'"><i>'+c.n+'</i><span>'+c.t+'</span><em>'+(y?'Visitado':'Não visitado')+'</em></li>';}).join('');
-  /* lotes comparados na tela de lotes (ate 3) */
-  const RL=window.RibeirasLotes,ls=RL?RL.getCompare().map(id=>'Lote '+id):[];
-  $('#vlots').innerHTML=ls.length?'<b>'+ls.length+' lote'+(ls.length>1?'s':'')+' comparado'+(ls.length>1?'s':'')+'</b> · '+ls.join(', '):'Nenhum lote comparado nesta visita.';
+  const chapters=window.RibeirasVisitChapters;
+  const visited=new Set([...seen].map(index=>CH[index].sub||CH[index].id));
+  for(const id of seenScr)visited.add(id);
+  let mask=0;
+  const items=chapters.map(([id,title],index)=>{
+    const done=visited.has(id);
+    if(done)mask|=1<<index;
+    return '<li class="'+(done?'y':'')+'"><i>'+String(index+1).padStart(2,'0')+'</i><span>'+title+'</span><em>'+(done?'Visitado':'Não visitado')+'</em></li>';
+  });
+  $('#vcount').textContent=chapters.filter(([id])=>visited.has(id)).length+' de '+chapters.length+' pontos';
+  $('#vlist').innerHTML=items.join('');
+  const ids=window.RibeirasLotes?.getCompare()||[];
+  const names=ids.map(id=>'Lote '+id);
+  $('#vlots').textContent=ids.length?names.join(' · '):'Nenhum lote comparado nesta visita.';
+  renderVisitQr(mask,ids);
 }
-/* QR real (versao 3, correcao M) para https://xp.neorama.com/projetos/Ribeiras -- gerado com a biblioteca qrcode do Python; 1 = modulo escuro */
-(function qr(){const c=$('#qr'),x=c.getContext('2d'),M=['11111110010001110111101111111','10000010011000010010101000001','10111010000000100100101011101','10111010010010110010001011101','10111010010111011000001011101','10000010111110110001001000001','11111110101010101010101111111','00000000010000001101100000000','10010110110101101001010100000','11101101001001001110111001001','11111010010001101111010001110','01101001110011010000100110110','00001110110011011100111001011','10000100011100100001110000000','10011010000011001000010101111','01011101110111100110101011010','00000010010101101100110000010','00010001010000111100101001001','10001110110111000110001010011','00110101100001000100010100011','10111111100010111000111110100','00000000111111000101100010111','11111110001111101000101010010','10000010100111000010100011110','10111010001110100100111110000','10111010110101100111001011110','10111010000010000101100011101','10000010000110101101110100010','11111110110001110100110000010'];
-  x.fillStyle='#F2EEE3';x.fillRect(0,0,29,29);x.fillStyle='#142840';
-  M.forEach((r,y)=>{for(let i=0;i<29;i++)if(r[i]==='1')x.fillRect(i,y,1,1);});})();
+
+function renderVisitQr(mask,ids){
+  const link=$('#visit-report-link'), canvas=$('#qr'), help=$('#visit-report-help');
+  const url=new URL('relatorio.html',document.baseURI);
+  url.hash='v1.'+mask.toString(16)+'.'+ids.join(',');
+  link.href=url.href;
+  link.hidden=false;
+  canvas.hidden=true;
+  help.textContent='Aponte a câmera para abrir o resumo desta visita.';
+  try{
+    const {modules}=window.RibeirasQR.create(url.href,{errorCorrectionLevel:'M'});
+    const quiet=4;
+    canvas.width=canvas.height=modules.size+2*quiet;
+    const ctx=canvas.getContext('2d');
+    ctx.fillStyle='#fff';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='#142840';
+    for(let y=0;y<modules.size;y++){
+      for(let x=0;x<modules.size;x++){
+        if(modules.get(y,x))ctx.fillRect(x+quiet,y+quiet,1,1);
+      }
+    }
+    canvas.hidden=false;
+  }catch(error){
+    help.textContent='O QR Code não pôde ser gerado. O link do resumo está disponível abaixo.';
+    console.error('Não foi possível gerar o QR da visita.',error);
+  }
+}
 
 /* ---------- contorno topografico ---------- */
 function topo(id){const c=document.getElementById(id);c.width=1920;c.height=1080;const x=c.getContext('2d');x.strokeStyle='rgba(218,214,197,.13)';x.lineWidth=1.2;

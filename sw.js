@@ -18,8 +18,8 @@ async function serve(r,u){
   try{const res=await fetch(r);if(res.ok||res.status===206||res.status===304)return res;throw 0;}
   catch(_){
     const c=await caches.open(CACHE);
-    /* qualquer navegacao abre a visita (pagina unica) */
-    const key=r.mode==='navigate'?new URL('./',self.registration.scope).href:u.origin+u.pathname;
+    const report = ['relatorio', 'relatorio.html'].some(name => u.pathname === new URL(name, self.registration.scope).pathname);
+    const key=report?new URL('relatorio.html',self.registration.scope).href:r.mode==='navigate'?new URL('./',self.registration.scope).href:u.origin+u.pathname;
     const hit=await c.match(key);
     if(hit){const range=r.headers.get('range');return range?partial(hit,range):hit;}
     return fetch(r);

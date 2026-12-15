@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#142840">
@@ -39,7 +39,9 @@
   <script src="assets/js/regiao.js?v=45" defer></script>
   <script src="assets/js/lotes-data.js?v=38" defer></script>
   <script src="assets/js/lotes.js?v=48" defer></script>
-  <script src="assets/js/app-v2.js?v=176" defer></script>
+  <script src="assets/vendor/qrcode-1.5.4.js" defer></script>
+  <script src="assets/js/visit-chapters.js?v=1" defer></script>
+  <script src="assets/js/app-v2.js?v=180" defer></script>
   <script src="assets/js/offline.js?v=4" defer></script>
   <script src="assets/js/fullscreen.js?v=1" defer></script>
 </head>
@@ -352,7 +354,7 @@
         <div class="acts"><button type="button" class="btn p" data-go="attract">Encerrar e recomeçar</button><button type="button" class="btn o" data-go="mp">Voltar ao mapa</button></div>
       </div>
       <!-- QR: leva a visita para o celular -->
-      <div class="qr"><canvas id="qr" width="29" height="29" role="img" aria-label="Código QR para xp.neorama.com/projetos/Ribeiras"></canvas><b>Sua visita no celular</b><p>Aponte a câmera para abrir a página do Ribeiras.</p><small class="label">xp.neorama.com/projetos/Ribeiras</small></div>
+      <div class="qr"><canvas id="qr" hidden role="img" aria-label="Código QR do resumo desta visita"></canvas><b>Sua visita no celular</b><p id="visit-report-help"></p><a class="label" id="visit-report-link" hidden>Abrir resumo neste aparelho</a></div>
     </div>
   </section>
 
